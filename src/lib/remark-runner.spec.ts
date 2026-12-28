@@ -224,3 +224,22 @@ test('configured analysis accepts plugins given as an object of options', async 
 
   t.deepEqual(results, []);
 });
+
+test('legacy list-item-indent values are translated to their replacements', async (t) => {
+  const tmpPath = fs.mkdtempSync(path.join(os.tmpdir(), 'codacy-remark-lint-'));
+  fs.writeFileSync(path.join(tmpPath, 'list.md'), '-   item\n-   two\n');
+  const runWith = (value: string) =>
+    run({
+      getCodacyConfiguration: () => ({
+        config: { plugins: [['remark-lint-list-item-indent', value]] }
+      }),
+      sourcePath: tmpPath
+    });
+
+  const legacy = await runWith('space');
+  const current = await runWith('one');
+  fs.rmSync(tmpPath, { recursive: true, force: true });
+
+  t.deepEqual(legacy, current);
+  t.true(legacy.length > 0);
+});

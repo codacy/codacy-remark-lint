@@ -49,16 +49,36 @@ function loadPlugin(name: string): unknown {
   return undefined;
 }
 
+// The list-item-indent rule renamed two of its values. Configurations written
+// for the old rule would otherwise fail, so they are translated.
+const legacyListItemIndentValues: Readonly<Record<string, string>> = {
+  space: 'one',
+  'tab-size': 'tab'
+};
+
+function translateLegacyValue(name: string, value: unknown): unknown {
+  const isListItemIndent = [
+    'remark-lint-list-item-indent',
+    'lint-list-item-indent'
+  ].includes(name);
+  return isListItemIndent && typeof value === 'string'
+    ? (legacyListItemIndentValues[value] ?? value)
+    : value;
+}
+
 // A name that cannot be loaded is kept as it was, so the engine reports it.
 function resolveEntry(entry: unknown): unknown {
   if (typeof entry === 'string') {
     return loadPlugin(entry) ?? entry;
   }
   if (Array.isArray(entry) && typeof entry[0] === 'string') {
-    const loaded = loadPlugin(entry[0] as string);
-    const options: ReadonlyArray<unknown> = (
-      entry as ReadonlyArray<unknown>
-    ).slice(1);
+    const name = entry[0] as string;
+    const loaded = loadPlugin(name);
+    const options: ReadonlyArray<unknown> = (entry as ReadonlyArray<unknown>)
+      .slice(1)
+      .map((value, index) =>
+        index === 0 ? translateLegacyValue(name, value) : value
+      );
     return loaded === undefined ? entry : [loaded, ...options];
   }
   return entry;
@@ -110,7 +130,10 @@ function resolvePlugins(plugins: unknown): PluggableList {
   if (plugins && typeof plugins === 'object') {
     // rc files may also map plugin names to their options
     return Object.entries(plugins as Readonly<Record<string, unknown>>).map(
-      ([name, value]) => [loadPlugin(name) ?? name, value]
+      ([name, value]) => [
+        loadPlugin(name) ?? name,
+        translateLegacyValue(name, value)
+      ]
     ) as PluggableList;
   }
   return plugins as PluggableList;
