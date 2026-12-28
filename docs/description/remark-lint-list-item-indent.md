@@ -40,3 +40,20 @@ is okay.
 [`remark-stringify`](https://github.com/remarkjs/remark/tree/main/packages/remark-stringify) uses `listItemIndent: 'one'`
 by default.
 `listItemIndent: 'mixed'` or `listItemIndent: 'tab'` is also supported.
+
+## Options
+
+Configuration (TypeScript type).
+
+* `'mixed'`
+  — prefer `'one'` for tight lists and `'tab'` for loose lists
+* `'one'`
+  — prefer the size of the bullet and a single space
+* `'tab'`
+  — prefer the size of the bullet and a single space to the next tab stop
+
+###### Type
+
+```ts
+type Options = 'mixed' | 'one' | 'tab'
+```

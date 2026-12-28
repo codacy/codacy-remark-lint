@@ -11,3 +11,13 @@ to make all checkboxes align.
 
 [`remark-stringify`](https://github.com/remarkjs/remark/tree/main/packages/remark-stringify) formats checked checkboxes
 using `'x'` (lowercase X) and unchecked checkboxes using `'␠'` (a space).
+
+## Options
+
+Configuration (TypeScript type).
+
+###### Type
+
+```ts
+type Options = Styles | 'consistent'
+```

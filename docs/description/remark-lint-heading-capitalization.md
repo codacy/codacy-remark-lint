@@ -8,3 +8,14 @@ Some additional points to note:
 
 - The plugin only checks the first letter of words that require capitalization.
 - Words written in uppercase are automatically skipped by the plugin.
+
+## Options
+
+Configuration (TypeScript type).
+
+###### Fields
+
+- `lowerCaseWords` (`string[]`, optional, example: `['die', 'der', 'und']`)
+  — extends the default list of lowercase words.
+- `ignorePattern` (`string | string[]`, optional, example: `'package-[a-z]+'` or `['package-[a-z]+', 'node-[0-9]+']`)
+  — a single regular expression pattern as a string or an array of strings, used to ignore items that match the specified pattern(s).

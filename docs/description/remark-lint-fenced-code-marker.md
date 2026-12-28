@@ -11,3 +11,13 @@ So it’s recommended to configure this rule with ``'`'``.
 [`remark-stringify`](https://github.com/remarkjs/remark/tree/main/packages/remark-stringify) formats fenced code with grave
 accents by default.
 Pass `fence: '~'` to always use tildes.
+
+## Options
+
+Configuration (TypeScript type).
+
+###### Type
+
+```ts
+type Options = Marker | 'consistent'
+```

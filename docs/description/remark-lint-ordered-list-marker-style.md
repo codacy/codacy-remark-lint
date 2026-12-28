@@ -12,3 +12,23 @@ So it’s recommended to prefer dots.
 [`remark-stringify`](https://github.com/remarkjs/remark/tree/main/packages/remark-stringify) formats ordered lists with
 dots by default.
 Pass `bulletOrdered: ')'` to always use parens.
+
+## Options
+
+Configuration (TypeScript type).
+
+###### Type
+
+```ts
+type Options = Style | 'consistent'
+```
+
+## Style
+
+Style (TypeScript type).
+
+###### Type
+
+```ts
+type Style = '.' | ')'
+```

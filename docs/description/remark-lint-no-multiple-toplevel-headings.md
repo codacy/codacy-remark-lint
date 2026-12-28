@@ -4,3 +4,13 @@
 
 Documents should almost always have one main heading,
 which is typically a heading with a rank of `1`.
+
+## Options
+
+Configuration (TypeScript type).
+
+###### Type
+
+```ts
+type Options = Depth
+```

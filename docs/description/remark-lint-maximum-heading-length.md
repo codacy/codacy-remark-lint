@@ -11,3 +11,14 @@ every heading out loud to navigate within a page).
 
 To better represent how long headings “look”,
 you can pass a `stringLength` function.
+
+## Options
+
+Configuration (TypeScript type).
+
+###### Properties
+
+* `size` (`number`, default: `60`)
+  — preferred max size
+* `stringLength` (`(value: string) => number`, optional)
+  — function to detect text size

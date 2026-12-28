@@ -21,3 +21,13 @@ it’s recommended to prefer asterisks.
 [`remark-stringify`](https://github.com/remarkjs/remark/tree/main/packages/remark-stringify) formats emphasis with
 asterisks by default.
 Pass `emphasis: '_'` to always use underscores.
+
+## Options
+
+Configuration (TypeScript type).
+
+###### Type
+
+```ts
+type Options = Marker | 'consistent'
+```

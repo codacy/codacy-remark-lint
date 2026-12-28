@@ -204,9 +204,14 @@ function withReadmeSections(filePath: string, description: string): string {
   const links = referenceLinks(readme);
   const prepare = (text: string): string =>
     stripAnchorLinks(resolveReferenceLinks(text, links));
-  const sections = readmeDetailSections
-    .filter((heading) => !description.includes(`## ${heading}`))
-    .map((heading) => readmeSection(readme, heading))
+  const sections = [
+    ...readmeDetailSections
+      .filter((heading) => !description.includes(`## ${heading}`))
+      .map((heading) => readmeSection(readme, heading)),
+    ...readmeOptionSections
+      .filter((heading) => !description.includes(`## ${heading}`))
+      .map((heading) => readmeSubsection(readme, heading))
+  ]
     .filter((section): section is string => section !== undefined)
     .map(prepare);
 
@@ -224,6 +229,28 @@ function readmeSection(readme: string, heading: string): string | undefined {
 
   const rest = lines.slice(start + 1);
   const end = rest.findIndex((line) => line.startsWith('## '));
+  const body = end === -1 ? rest : rest.slice(0, end);
+
+  return [`## ${heading}`, ...body].join('\n').trim();
+}
+
+// `### Options` and `### Style` under the README's API section hold the option
+// values (as TypeScript types), which configurable rules need in their docs.
+const readmeOptionSections: ReadonlyArray<string> = ['Options', 'Style'];
+
+function readmeSubsection(readme: string, heading: string): string | undefined {
+  const lines = readme.split('\n');
+  const start = lines.findIndex(
+    (line) => line.replace(/`/g, '').trim() === `### ${heading}`
+  );
+  if (start === -1) {
+    return undefined;
+  }
+
+  const rest = lines.slice(start + 1);
+  const end = rest.findIndex(
+    (line) => line.startsWith('## ') || line.startsWith('### ')
+  );
   const body = end === -1 ? rest : rest.slice(0, end);
 
   return [`## ${heading}`, ...body].join('\n').trim();
@@ -253,33 +280,45 @@ function outsideFences(
     .join('');
 }
 
+// Code spans are matched first, so `[Text][text]` inside backticks is left as
+// written. A link's text may itself hold code spans, so it is matched whole.
+const linkText = '((?:`[^`\\n]*`|[^\\]`\\n])+)';
+
 // `[text][label]` (and `[text][]`) become `[text](url)` when the README defines
 // the label, and plain `text` when it does not, since the reader has no README.
 function resolveReferenceLinks(
   text: string,
   links: ReadonlyMap<string, string>
 ): string {
-  const linkTo = (label: string, key: string): string => {
-    const url = links.get(key.toLowerCase());
-    return url ? `[${label}](${url})` : label;
-  };
+  const pattern = new RegExp(
+    `(\`[^\`\\n]+\`)|\\[${linkText}\\]\\[([^\\]]*)\\]`,
+    'g'
+  );
   return outsideFences(text, (prose) =>
-    prose
-      .replace(/\[([^\]]+)\]\[\]/g, (_match, label: string) =>
-        linkTo(label, label)
-      )
-      .replace(
-        /\[([^\]]+)\]\[([^\]]+)\]/g,
-        (_match, label: string, key: string) => linkTo(label, key)
-      )
+    prose.replace(
+      pattern,
+      (match, code: string | undefined, label: string, key: string) => {
+        if (code !== undefined) {
+          return match;
+        }
+        const url = links.get((key || label).toLowerCase());
+        return url ? `[${label}](${url})` : label;
+      }
+    )
   );
 }
 
 // In-page links such as `[Usage](#usage)` point at sections the description
 // does not keep, so only their text is kept.
 function stripAnchorLinks(text: string): string {
+  const pattern = new RegExp(
+    `(\`[^\`\\n]+\`)|\\[${linkText}\\]\\(#[^)]*\\)`,
+    'g'
+  );
   return outsideFences(text, (prose) =>
-    prose.replace(/\[([^\]]+)\]\(#[^)]*\)/g, '$1')
+    prose.replace(pattern, (match, code: string | undefined, label: string) =>
+      code !== undefined ? match : label
+    )
   );
 }
 

@@ -20,3 +20,13 @@ used after `>`, then indented code kicks in:
 ```
 
 Due to this, it’s recommended to configure this rule with `2`.
+
+## Options
+
+Configuration (TypeScript type).
+
+###### Type
+
+```ts
+type Options = number | 'consistent'
+```

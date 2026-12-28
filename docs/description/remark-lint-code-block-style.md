@@ -16,3 +16,23 @@ Due to this, it’s recommended to configure this rule with `'fenced'`.
 fenced.
 Pass `fences: false` to only use fenced code blocks when they have a
 language and as indented code otherwise.
+
+## Options
+
+Configuration (TypeScript type).
+
+###### Type
+
+```ts
+type Options = Style | 'consistent'
+```
+
+## Style
+
+Style (TypeScript type).
+
+###### Type
+
+```ts
+type Style = 'indented' | 'fenced'
+```

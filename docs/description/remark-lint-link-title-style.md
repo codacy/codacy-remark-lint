@@ -17,3 +17,23 @@ markdown, so it’s recommended to configure this rule with `'"'`.
 quotes by default.
 Pass `quote: "'"` to use single quotes.
 There is no option to use parens.
+
+## Options
+
+Configuration (TypeScript type).
+
+###### Type
+
+```ts
+type Options = Style | 'consistent'
+```
+
+## Style
+
+Style (TypeScript type).
+
+###### Type
+
+```ts
+type Style = '"' | '\'' | '()'
+```

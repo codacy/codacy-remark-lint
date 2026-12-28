@@ -2,5 +2,5 @@
 
 ## Recommendation
 
-Full reference syntax (`Text`) is quite verbose compared to
-the concise collapsed reference syntax (`Text`).
+Full reference syntax (`[Text][text]`) is quite verbose compared to
+the concise collapsed reference syntax (`[Text][]`).

@@ -23,3 +23,14 @@ Some new text […][].
 
 The second author might expect only their newly added text to form a link,
 but their changes also result in a link for the text by the first author.
+
+## Options
+
+Configuration (TypeScript type).
+
+###### Fields
+
+* `allow` (`Array<RegExp | string>`, optional)
+  — list of values to allow between `[` and `]`
+* `allowShortcutLink` (`boolean`, default: `false`)
+  — allow shortcut references, which are just brackets such as `[text]`

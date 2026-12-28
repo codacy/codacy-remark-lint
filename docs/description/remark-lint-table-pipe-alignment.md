@@ -19,3 +19,12 @@ in different places.
 You can pass a `stringLength` function to `remark-gfm`,
 to align better for your use case,
 in which case this rule must be configured with the same `stringLength`.
+
+## Options
+
+Configuration (TypeScript type).
+
+###### Properties
+
+* `stringLength` (`(value: string) => number`, optional)
+  — function to detect cell size

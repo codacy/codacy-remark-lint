@@ -90,3 +90,51 @@ test('description drops the README table of contents and keeps only resolvable l
     rule?.description.includes('[kept][1] and [Usage](#usage) inside a fence')
   );
 });
+
+test('description keeps the option types and leaves inline code and code-spanning links intact', (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rule-doc-'));
+  fs.writeFileSync(
+    path.join(dir, 'package.json'),
+    JSON.stringify({ description: 'Example rule' })
+  );
+  fs.writeFileSync(
+    path.join(dir, 'README.md'),
+    [
+      '# remark-lint-example',
+      '',
+      'Use [`remark-stringify`][stringify] and write `[Text][text]` or `[Text][]`.',
+      '',
+      '## API',
+      '',
+      '### `Options`',
+      '',
+      'Configuration (TypeScript type).',
+      '',
+      '###### Type',
+      '',
+      '```ts',
+      "type Options = Style | 'consistent'",
+      '```',
+      '',
+      '### `Style`',
+      '',
+      '## Examples',
+      '',
+      'Not included.',
+      '',
+      '[stringify]: https://example.com/stringify'
+    ].join('\n')
+  );
+
+  const rule = ruleSync(dir);
+  fs.rmSync(dir, { recursive: true, force: true });
+
+  t.true(
+    rule?.description.includes(
+      '[`remark-stringify`](https://example.com/stringify)'
+    )
+  );
+  t.true(rule?.description.includes('`[Text][text]` or `[Text][]`'));
+  t.true(rule?.description.includes("type Options = Style | 'consistent'"));
+  t.false(rule?.description.includes('Not included.'));
+});

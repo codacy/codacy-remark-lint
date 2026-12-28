@@ -9,3 +9,13 @@ such as when building a blog and generating the primary heading from
 frontmatter metadata,
 in which case a value of `2` can be defined here or the rule can be turned
 off.
+
+## Options
+
+Configuration (TypeScript type).
+
+###### Type
+
+```ts
+type Options = 1 | 2 | 3 | 4 | 5 | 6
+```

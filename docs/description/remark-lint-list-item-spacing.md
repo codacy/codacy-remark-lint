@@ -19,3 +19,15 @@ With `{checkBlanks: true}`,
 this rule follows whether a list is loose or not according to Commonmark,
 and when one item is loose,
 all items must be loose.
+
+## Options
+
+Configuration (TypeScript type).
+
+###### Fields
+
+* `checkBlanks` (`boolean`, default: `false`)
+  — expect blank lines between items based on whether an item has blank
+  lines *in* them;
+  the default is to expect blank lines based on whether items span multiple
+  lines

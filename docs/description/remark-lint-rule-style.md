@@ -21,3 +21,18 @@ There are three settings to control rules:
 * `rule` (default: `'*'`) — marker
 * `ruleRepetition` (default: `3`) — repetitions
 * `ruleSpaces` (default: `false`) — use spaces between markers
+
+## Options
+
+Configuration (TypeScript type).
+
+* `'consistent'`
+  — detect the first used style and warn when further rules differ
+* `string` (example: `'** * **'`, `'___'`)
+  — thematic break to prefer
+
+###### Type
+
+```ts
+type Options = string | 'consistent'
+```
