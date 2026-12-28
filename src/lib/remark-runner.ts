@@ -1,6 +1,6 @@
 import extensions from 'markdown-extensions';
 import { remark } from 'remark';
-import type { PluggableList } from 'unified';
+import type { PluggableList, Preset } from 'unified';
 
 import { engine as unifiedEngine } from 'unified-engine';
 import { VFile } from 'vfile';
@@ -34,23 +34,75 @@ export function isCodacyIssue(
 }
 
 // Plugins are loaded from the wrapper's own dependencies. unified-engine would
-// otherwise resolve names from the analysed folder, which has no node_modules.
+// otherwise resolve names from the folder being analysed, which has no
+// node_modules in Codacy's container. Names follow the engine's prefixes:
+// 'lint' means remark-lint, 'preset-x' means remark-preset-x.
 function loadPlugin(name: string): unknown {
-  // tslint:disable-next-line:no-require-imports no-var-requires no-unsafe-any
-  const mod: { readonly default?: unknown } = require(name);
-  return mod.default ?? mod;
+  for (const candidate of [name, `remark-${name}`, `remark-preset-${name}`]) {
+    try {
+      // tslint:disable-next-line:no-require-imports no-var-requires no-unsafe-any
+      const mod: { readonly default?: unknown } = require(candidate);
+      return mod.default ?? mod;
+    } catch (error) {
+      if (!isModuleNotFound(error)) {
+        throw error;
+      }
+    }
+  }
+  return undefined;
 }
 
-function resolvePlugins(plugins: ReadonlyArray<unknown>): PluggableList {
-  return plugins.map((entry) => {
-    if (typeof entry === 'string') {
-      return loadPlugin(entry);
-    }
-    if (Array.isArray(entry) && typeof entry[0] === 'string') {
-      return [loadPlugin(entry[0]), ...entry.slice(1)];
-    }
-    return entry;
-  }) as unknown as PluggableList;
+function isModuleNotFound(error: unknown): boolean {
+  return (
+    (error as { readonly code?: unknown } | null)?.code === 'MODULE_NOT_FOUND'
+  );
+}
+
+// A name that cannot be loaded is kept as it was, so the engine reports it.
+function resolveEntry(entry: unknown): unknown {
+  if (typeof entry === 'string') {
+    return loadPlugin(entry) ?? entry;
+  }
+  if (Array.isArray(entry) && typeof entry[0] === 'string') {
+    const loaded = loadPlugin(entry[0] as string);
+    const options: ReadonlyArray<unknown> = (
+      entry as ReadonlyArray<unknown>
+    ).slice(1);
+    return loaded === undefined ? entry : [loaded, ...options];
+  }
+  return entry;
+}
+
+function resolvePlugins(plugins: unknown): PluggableList {
+  if (Array.isArray(plugins)) {
+    return (plugins as ReadonlyArray<unknown>).map(
+      resolveEntry
+    ) as PluggableList;
+  }
+  if (plugins && typeof plugins === 'object') {
+    // rc files may also map plugin names to their options
+    return Object.entries(plugins as Readonly<Record<string, unknown>>).map(
+      ([name, value]) => [loadPlugin(name) ?? name, value]
+    ) as PluggableList;
+  }
+  return plugins as PluggableList;
+}
+
+// Applied by unified-engine to every rc file it loads, so the plugins in a
+// repository's own .remarkrc resolve from the wrapper as well.
+function resolveRcPlugins(config: unknown): Preset {
+  if (config && typeof config === 'object' && 'plugins' in config) {
+    return {
+      ...config,
+      plugins: resolvePlugins((config as { readonly plugins: unknown }).plugins)
+    };
+  }
+  return config as Preset;
+}
+
+function fatalMessage(msg: VFileMessage): string {
+  const cause: unknown = (msg as { readonly cause?: unknown }).cause;
+  return cause instanceof Error ? cause.message : msg.reason;
 }
 
 export default function run(
@@ -81,7 +133,8 @@ export default function run(
     packageField: 'remarkConfig',
     pluginPrefix: 'remark',
     presetPrefix: 'remark-preset',
-    rcName: '.remarkrc'
+    rcName: '.remarkrc',
+    configTransform: resolveRcPlugins
   };
 
   const configurationSource = config
@@ -180,7 +233,7 @@ function getCodacyIssue(
   msg: VFileMessage
 ): CodacyIssue | FileError {
   if (msg.fatal) {
-    return { file: path, message: msg.reason };
+    return { file: path, message: fatalMessage(msg) };
   } else {
     return {
       file: path,

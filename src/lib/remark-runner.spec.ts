@@ -163,3 +163,21 @@ test('run analysis of pattern plugins from a folder with no node_modules', async
     )
   );
 });
+
+test('run analysis of plugins named in a repository rc from a folder with no node_modules', async (t) => {
+  const tmpPath = fs.mkdtempSync(path.join(os.tmpdir(), 'codacy-remark-lint-'));
+  fs.writeFileSync(
+    path.join(tmpPath, '.remarkrc'),
+    JSON.stringify({ plugins: ['remark-lint-no-duplicate-headings'] })
+  );
+  fs.writeFileSync(path.join(tmpPath, 'duplicates.md'), '# Foo\n\n## Foo\n');
+
+  const results = await run({ codacyConfigPath: '', sourcePath: tmpPath });
+  fs.rmSync(tmpPath, { recursive: true, force: true });
+
+  t.is(results.length, 1);
+  t.is(
+    results[0] && 'patternId' in results[0] ? results[0].patternId : undefined,
+    'remark-lint-no-duplicate-headings'
+  );
+});
