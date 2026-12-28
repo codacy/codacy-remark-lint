@@ -220,7 +220,8 @@
   },
   "resolutions": {
     "remark-lint-frontmatter-schema/@apidevtools/json-schema-ref-parser": "11.2.0",
-    "remark-lint-frontmatter-schema/ajv": "8.18.0"
+    "remark-lint-frontmatter-schema/ajv": "8.18.0",
+    "ajv-formats/ajv": "8.18.0"
   },
   "ava": {
     "failFast": true,
