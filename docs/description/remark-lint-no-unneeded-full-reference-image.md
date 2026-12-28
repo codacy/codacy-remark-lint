@@ -2,5 +2,5 @@
 
 ## Recommendation
 
-Full reference syntax (`![Alt][alt]`) is quite verbose compared to
-the concise collapsed reference syntax (`![Alt][]`).
+Full reference syntax (`!Alt`) is quite verbose compared to
+the concise collapsed reference syntax (`!Alt`).

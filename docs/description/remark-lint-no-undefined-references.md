@@ -16,7 +16,7 @@ This isn’t a problem,
 but it might become one when an author later adds a definition:
 
 ```markdown
-Some new text […](#read-more).
+Some new text […][].
 
 […]: #read-more
 ```

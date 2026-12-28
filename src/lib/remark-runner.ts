@@ -64,6 +64,29 @@ function resolveEntry(entry: unknown): unknown {
   return entry;
 }
 
+// Parsers that every analysis needs: GFM syntax, and footnotes with inline
+// notes as customers had them on the previous remark version.
+const parserPlugins: ReadonlyArray<readonly [string, unknown?]> = [
+  ['remark-gfm'],
+  ['remark-footnotes', { inlineNotes: true }]
+];
+
+function entryName(entry: unknown): string | undefined {
+  const name = Array.isArray(entry) ? entry[0] : entry;
+  return typeof name === 'string' ? name : undefined;
+}
+
+// Adds the parsers a configuration does not already list, so a repository's
+// own choice of footnote options still wins.
+function withParsers(plugins: ReadonlyArray<unknown>): ReadonlyArray<unknown> {
+  const listed = plugins.map(entryName);
+  const missing = parserPlugins.filter(
+    ([name]) =>
+      !listed.includes(name) && !listed.includes(name.replace(/^remark-/, ''))
+  );
+  return [...missing, ...plugins];
+}
+
 function resolvePlugins(plugins: unknown): PluggableList {
   if (Array.isArray(plugins)) {
     return (plugins as ReadonlyArray<unknown>).map(
@@ -115,8 +138,7 @@ export default function run(
 
   const defaultPlugins = resolvePlugins([
     'remark-preset-lint-recommended',
-    'remark-gfm',
-    ['remark-footnotes', { inlineNotes: true }],
+    ...parserPlugins,
     ['remark-lint-list-item-indent', false],
     ['remark-lint-ordered-list-marker-value', 'ordered']
   ]);
@@ -134,7 +156,9 @@ export default function run(
         defaultConfig: {
           ...config,
           plugins: resolvePlugins(
-            (config as { readonly plugins: ReadonlyArray<unknown> }).plugins
+            withParsers(
+              (config as { readonly plugins: ReadonlyArray<unknown> }).plugins
+            )
           )
         }
       }

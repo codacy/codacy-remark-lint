@@ -194,3 +194,18 @@ test('inline notes are not reported as undefined references by default', async (
 
   t.deepEqual(results, []);
 });
+
+test('footnotes are not reported as undefined references in a configured analysis', async (t) => {
+  const testsPath = path.join(
+    process.cwd(),
+    'test_samples/repositories/footnotes'
+  );
+  const results = await run({
+    getCodacyConfiguration: () => ({
+      config: { plugins: ['remark-lint-no-undefined-references'] }
+    }),
+    sourcePath: testsPath
+  });
+
+  t.deepEqual(results, []);
+});

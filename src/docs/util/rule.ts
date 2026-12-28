@@ -161,13 +161,15 @@ function proseLines(lines: ReadonlyArray<string>): ReadonlyArray<string> {
   ).kept;
 }
 
-// Badges, HTML comments and separators are not description text.
+// Badges, HTML comments, separators and table-of-contents entries (lists of
+// links to sections of the README) are not description text.
 function isProseLine(line: string): boolean {
   return !(
     line.startsWith('[!') ||
     line.startsWith('[![') ||
     line.startsWith('<!--') ||
-    line.trim() === '---'
+    line.trim() === '---' ||
+    /^\s*[-*] \[[^\]]*\]\(#[^)]*\)\s*$/.test(line)
   );
 }
 
@@ -200,13 +202,15 @@ function withReadmeSections(filePath: string, description: string): string {
 
   const readme = fs.readFileSync(readmePath, 'utf-8');
   const links = referenceLinks(readme);
+  const prepare = (text: string): string =>
+    stripAnchorLinks(resolveReferenceLinks(text, links));
   const sections = readmeDetailSections
     .filter((heading) => !description.includes(`## ${heading}`))
     .map((heading) => readmeSection(readme, heading))
     .filter((section): section is string => section !== undefined)
-    .map((section) => resolveReferenceLinks(section, links));
+    .map(prepare);
 
-  return [resolveReferenceLinks(description, links), ...sections]
+  return [prepare(description), ...sections]
     .filter((part) => part.length > 0)
     .join('\n\n');
 }
@@ -226,32 +230,57 @@ function readmeSection(readme: string, heading: string): string | undefined {
 }
 
 // Link definitions such as `[name]: https://…`, usually at the end of a README.
+// The URL may sit on the line after the label.
 function referenceLinks(readme: string): ReadonlyMap<string, string> {
-  const definitions = readme
-    .split('\n')
-    .map((line) => /^\[([^\]]+)\]:\s*(\S+)\s*$/.exec(line))
-    .filter((match): match is RegExpExecArray => match !== null)
-    .map((match): readonly [string, string] => [
-      match[1].toLowerCase(),
-      match[2]
-    ]);
+  const definitions = [
+    ...readme.matchAll(/^\[([^\]]+)\]:[ \t]*\n?[ \t]*(\S+)/gm)
+  ].map((match): readonly [string, string] => [
+    match[1].toLowerCase(),
+    match[2]
+  ]);
   return new Map(definitions);
 }
 
-// Turns `[text][label]` into `[text](url)`, so the text reads without the README.
+// Applies a change to the text outside fenced code blocks, which are examples
+// and must stay as written. Odd parts of the split are the fenced blocks.
+function outsideFences(
+  text: string,
+  change: (prose: string) => string
+): string {
+  return text
+    .split(/(^```[^\n]*\n[\s\S]*?^```[ \t]*$)/m)
+    .map((part, index) => (index % 2 === 1 ? part : change(part)))
+    .join('');
+}
+
+// `[text][label]` (and `[text][]`) become `[text](url)` when the README defines
+// the label, and plain `text` when it does not, since the reader has no README.
 function resolveReferenceLinks(
   text: string,
   links: ReadonlyMap<string, string>
 ): string {
-  // `[text][]` links to the definition named by its own text.
-  const collapsed = text.replace(/\[([^\]]+)\]\[\]/g, (match, label) => {
-    const url = links.get(String(label).toLowerCase());
-    return url ? `[${label}](${url})` : match;
-  });
-  return collapsed.replace(/\[([^\]]+)\]\[([^\]]+)\]/g, (match, label, key) => {
-    const url = links.get(String(key).toLowerCase());
-    return url ? `[${label}](${url})` : match;
-  });
+  const linkTo = (label: string, key: string): string => {
+    const url = links.get(key.toLowerCase());
+    return url ? `[${label}](${url})` : label;
+  };
+  return outsideFences(text, (prose) =>
+    prose
+      .replace(/\[([^\]]+)\]\[\]/g, (_match, label: string) =>
+        linkTo(label, label)
+      )
+      .replace(
+        /\[([^\]]+)\]\[([^\]]+)\]/g,
+        (_match, label: string, key: string) => linkTo(label, key)
+      )
+  );
+}
+
+// In-page links such as `[Usage](#usage)` point at sections the description
+// does not keep, so only their text is kept.
+function stripAnchorLinks(text: string): string {
+  return outsideFences(text, (prose) =>
+    prose.replace(/\[([^\]]+)\]\(#[^)]*\)/g, '$1')
+  );
 }
 
 export default ruleSync;

@@ -45,3 +45,48 @@ test('description keeps the README recommendation and fix, with links resolved',
   );
   t.false(rule?.description.includes('Not included.'));
 });
+
+test('description drops the README table of contents and keeps only resolvable links', (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rule-doc-'));
+  fs.writeFileSync(
+    path.join(dir, 'package.json'),
+    JSON.stringify({ description: 'Example rule' })
+  );
+  fs.writeFileSync(
+    path.join(dir, 'README.md'),
+    [
+      '# remark-lint-example',
+      '',
+      'Read [the usage notes][1] and [the guide][2]; see [Usage](#usage).',
+      '',
+      '```md',
+      '[kept][1] and [Usage](#usage) inside a fence',
+      '```',
+      '',
+      '<!-- START doctoc generated TOC please keep comment here -->',
+      '- [Install](#install)',
+      '  - [Via API](#via-api)',
+      '- [API](#api)',
+      '',
+      '## Usage',
+      '',
+      '[1]: https://example.com/usage',
+      '[2]:',
+      '  https://example.com/guide'
+    ].join('\n')
+  );
+
+  const rule = ruleSync(dir);
+  fs.rmSync(dir, { recursive: true, force: true });
+
+  t.true(
+    rule?.description.includes('[the usage notes](https://example.com/usage)')
+  );
+  t.true(rule?.description.includes('[the guide](https://example.com/guide)'));
+  t.true(rule?.description.includes('see Usage.'));
+  t.false(rule?.description.includes('[Install](#install)'));
+  t.false(rule?.description.includes('- [API]'));
+  t.true(
+    rule?.description.includes('[kept][1] and [Usage](#usage) inside a fence')
+  );
+});

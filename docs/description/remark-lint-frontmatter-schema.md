@@ -25,26 +25,3 @@ Supports:
 
 
 **Jump to**:
-
-- [👉  **Play with pre-configured ./demo**](#play-with-pre-configured-demo)
-  - [Base](#base)
-  - [VS Code (optional)](#vs-code-optional)
-  - [CLI / IDE (VS Code) — **Static** linting](#cli--ide-vs-code--static-linting)
-    - [Workspace](#workspace)
-    - [Schema example](#schema-example)
-      - [🆕  Add references to external definitions (advanced)](#add-references-to-external-definitions-advanced)
-    - [Schemas associations](#schemas-associations)
-      - [Inside frontmatter](#inside-frontmatter)
-      - [Globally, with patterns](#globally-with-patterns)
-    - [CLI usage](#cli-usage)
-    - [Bonus](#bonus)
-      - [Validate your schema with _JSON meta schema_](#validate-your-schema-with-json-meta-schema)
-      - [ESLint MDX plugin setup](#eslint-mdx-plugin-setup)
-        - [Known issues](#known-issues)
-  - [MD / MDX pipeline — **Runtime** validation](#md--mdx-pipeline--runtime-validation)
-    - [Custom pipeline](#custom-pipeline)
-      - [Implementation living example](#implementation-living-example)
-      - [Important foot-notes for custom pipeline](#important-foot-notes-for-custom-pipeline)
-    - [Framework](#framework)
-      - [Astro](#astro)
-      - [Gatsby](#gatsby)
