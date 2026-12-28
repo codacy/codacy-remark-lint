@@ -9,6 +9,7 @@ export const shippedPlugins: ReadonlyMap<string, () => unknown> = new Map<
   string,
   () => unknown
 >([
+  ['remark-footnotes', () => require('remark-footnotes')],
   ['remark-frontmatter', () => require('remark-frontmatter')],
   ['remark-gfm', () => require('remark-gfm')],
   ['remark-lint', () => require('remark-lint')],

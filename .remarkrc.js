@@ -33,6 +33,7 @@ exports.plugins = [
   unwrap(require("remark-preset-lint-recommended")),
   remarkPresetLintMarkdownStyleGuide,
   unwrap(require("remark-gfm")),
+  [unwrap(require("remark-footnotes")), { inlineNotes: true }],
   unwrap(require("remark-lint-heading-whitespace")),
   [unwrap(require("remark-lint-maximum-line-length")), 120],
   [unwrap(require("remark-lint-maximum-heading-length")), 120],

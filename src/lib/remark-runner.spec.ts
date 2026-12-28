@@ -181,3 +181,16 @@ test('run analysis of plugins named in a repository rc from a folder with no nod
     'remark-lint-no-duplicate-headings'
   );
 });
+
+test('inline notes are not reported as undefined references by default', async (t) => {
+  const tmpPath = fs.mkdtempSync(path.join(os.tmpdir(), 'codacy-remark-lint-'));
+  fs.writeFileSync(
+    path.join(tmpPath, 'notes.md'),
+    'A sentence with an inline note ^[like this one] in it.\n'
+  );
+
+  const results = await run({ codacyConfigPath: '', sourcePath: tmpPath });
+  fs.rmSync(tmpPath, { recursive: true, force: true });
+
+  t.deepEqual(results, []);
+});

@@ -116,6 +116,7 @@ export default function run(
   const defaultPlugins = resolvePlugins([
     'remark-preset-lint-recommended',
     'remark-gfm',
+    ['remark-footnotes', { inlineNotes: true }],
     ['remark-lint-list-item-indent', false],
     ['remark-lint-ordered-list-marker-value', 'ordered']
   ]);
