@@ -1,4 +1,4 @@
-This rule for [remark-lint][] enforces that there is at most one emoji in
+This rule for [remark-lint](https://github.com/wooorm/remark-lint) enforces that there is at most one emoji in
 each paragraph:
 
 ```

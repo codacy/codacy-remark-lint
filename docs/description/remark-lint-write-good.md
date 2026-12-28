@@ -1,4 +1,4 @@
-This rule for [remark-lint][] uses [write-good][] to check the content of a
+This rule for [remark-lint](https://github.com/wooorm/remark-lint) uses [write-good](https://github.com/btford/write-good) to check the content of a
 Markdown file for stylistic issues:
 
 ```json

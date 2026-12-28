@@ -3,11 +3,13 @@ This [remark-lint](https://github.com/wooorm/remark-lint) rule was created for [
 This rule ensures that all list items are in alphabetical order
 
 ```Text
+<!-- Invalid -->
 
 # Section
 - B
 - [A](#C)
 
+<!-- Valid -->
 
 # Section
 - [A](#C)

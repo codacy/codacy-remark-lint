@@ -3,7 +3,7 @@
 ## Recommendation
 
 Turn this rule on.
-See [StackExchange][] for more info.
+See [StackExchange](https://unix.stackexchange.com/questions/18743) for more info.
 
 ## Fix
 

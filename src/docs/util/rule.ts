@@ -142,6 +142,25 @@ function getPackageJsonDescription(filePath: string): string {
   return parsedValue.description;
 }
 
+// Badges, HTML comments and separators are not description text. Inside a code
+// block, though, comments mark valid and invalid examples, so those are kept.
+function proseLines(lines: ReadonlyArray<string>): ReadonlyArray<string> {
+  return lines.reduce<{
+    readonly inFence: boolean;
+    readonly kept: ReadonlyArray<string>;
+  }>(
+    (state, line) => {
+      if (line.trimStart().startsWith('```')) {
+        return { inFence: !state.inFence, kept: [...state.kept, line] };
+      }
+      return state.inFence || isProseLine(line)
+        ? { inFence: state.inFence, kept: [...state.kept, line] }
+        : state;
+    },
+    { inFence: false, kept: [] }
+  ).kept;
+}
+
 // Badges, HTML comments and separators are not description text.
 function isProseLine(line: string): boolean {
   return !(
@@ -163,7 +182,7 @@ function getDescriptionFromReadme(filePath: string): string {
     const section =
       sectionEnd === -1 ? afterTitle : afterTitle.slice(0, sectionEnd);
 
-    return section.filter(isProseLine).join('\n').trim();
+    return proseLines(section).join('\n').trim();
   }
 
   return getPackageJsonDescription(filePath);
@@ -224,7 +243,12 @@ function resolveReferenceLinks(
   text: string,
   links: ReadonlyMap<string, string>
 ): string {
-  return text.replace(/\[([^\]]+)\]\[([^\]]+)\]/g, (match, label, key) => {
+  // `[text][]` links to the definition named by its own text.
+  const collapsed = text.replace(/\[([^\]]+)\]\[\]/g, (match, label) => {
+    const url = links.get(String(label).toLowerCase());
+    return url ? `[${label}](${url})` : match;
+  });
+  return collapsed.replace(/\[([^\]]+)\]\[([^\]]+)\]/g, (match, label, key) => {
     const url = links.get(String(key).toLowerCase());
     return url ? `[${label}](${url})` : match;
   });
