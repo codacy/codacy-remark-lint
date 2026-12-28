@@ -218,6 +218,10 @@
     "vfile-message": "^4.0.4",
     "vfile-reporter": "^8.1.1"
   },
+  "resolutions": {
+    "remark-lint-frontmatter-schema/@apidevtools/json-schema-ref-parser": "11.2.0",
+    "remark-lint-frontmatter-schema/ajv": "8.18.0"
+  },
   "ava": {
     "failFast": true,
     "files": [
