@@ -17,4 +17,4 @@ configure this length like this:
 This would enforce at least 3 and at most 12 words within the heading of your
 Markdown files.
 
-[remark-lint]: https://github.com/wooorm/remark-lin
+[remark-lint]: https://github.com/wooorm/remark-lint

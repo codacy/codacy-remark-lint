@@ -1,8 +1,5 @@
-<!-- [![Build Status](https://img.shields.io/github/workflow/status/JulianCataldo/remark-lint-frontmatter-schema/release/master.svg)](https://github.com/remark-lint-frontmatter-schema/actions/workflows/release.yml?query=branch%3Amain) -->
-
 ![Downloads](https://img.shields.io/npm/dt/remark-lint-frontmatter-schema)
 
-<!-- [![Renovate](https://img.shields.io/badge/Renovate-enabled-17a2b8?logo=renovatebot)](https://app.renovatebot.com/dashboard) -->
 
 Validate **Markdown** frontmatter **YAML** against an associated **JSON schema** with this **remark-lint** rule plugin.
 
@@ -26,7 +23,6 @@ Supports:
 
 </div>
 
----
 
 **Jump to**:
 
@@ -52,14 +48,3 @@ Supports:
     - [Framework](#framework)
       - [Astro](#astro)
       - [Gatsby](#gatsby)
-
----
-
-
----
-
-
----
-
-
----

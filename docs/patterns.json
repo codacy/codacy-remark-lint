@@ -176,6 +176,12 @@
       "patternId": "remark-lint-frontmatter-schema"
     },
     {
+      "parameters": [
+        {
+          "default": "consistent",
+          "name": "remark-lint-hard-break-spaces"
+        }
+      ],
       "category": "CodeStyle",
       "enabled": true,
       "level": "Info",
@@ -200,6 +206,12 @@
       "patternId": "remark-lint-heading-length"
     },
     {
+      "parameters": [
+        {
+          "default": "consistent",
+          "name": "remark-lint-heading-style"
+        }
+      ],
       "category": "CodeStyle",
       "enabled": true,
       "level": "Info",
@@ -218,6 +230,12 @@
       "patternId": "remark-lint-heading-word-length"
     },
     {
+      "parameters": [
+        {
+          "default": "consistent",
+          "name": "remark-lint-linebreak-style"
+        }
+      ],
       "category": "CodeStyle",
       "enabled": false,
       "level": "Info",
@@ -250,7 +268,7 @@
     {
       "parameters": [
         {
-          "default": "tab-size",
+          "default": "one",
           "name": "remark-lint-list-item-indent"
         }
       ],
@@ -347,12 +365,6 @@
       "category": "CodeStyle",
       "enabled": true,
       "level": "Info",
-      "patternId": "remark-lint-no-auto-link-without-protocol"
-    },
-    {
-      "category": "CodeStyle",
-      "enabled": true,
-      "level": "Info",
       "patternId": "remark-lint-no-blockquote-without-marker"
     },
     {
@@ -428,6 +440,12 @@
       "patternId": "remark-lint-no-file-name-consecutive-dashes"
     },
     {
+      "parameters": [
+        {
+          "default": "/[^-.\\dA-Za-z]/",
+          "name": "remark-lint-no-file-name-irregular-characters"
+        }
+      ],
       "category": "CodeStyle",
       "enabled": false,
       "level": "Info",
@@ -466,7 +484,7 @@
     {
       "parameters": [
         {
-          "default": ".,;:!?",
+          "default": "/[!,.:;?]/u",
           "name": "remark-lint-no-heading-punctuation"
         }
       ],
@@ -489,7 +507,7 @@
     },
     {
       "category": "CodeStyle",
-      "enabled": true,
+      "enabled": false,
       "level": "Info",
       "patternId": "remark-lint-no-inline-padding"
     },
@@ -598,16 +616,22 @@
     {
       "parameters": [
         {
-          "default": "ordered",
+          "default": "consistent",
           "name": "remark-lint-ordered-list-marker-value"
         }
       ],
       "category": "CodeStyle",
-      "enabled": false,
+      "enabled": true,
       "level": "Info",
       "patternId": "remark-lint-ordered-list-marker-value"
     },
     {
+      "parameters": [
+        {
+          "default": "consistent",
+          "name": "remark-lint-rule-style"
+        }
+      ],
       "category": "CodeStyle",
       "enabled": true,
       "level": "Info",

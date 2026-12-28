@@ -8,7 +8,6 @@ This rule ensures that a file has
 -   1 empty line at the end of each .md file
 
 ```Text
-<!-- Invalid -->
 
 [...]
 * [An Awesome Book](http://example.com/example.html)
@@ -18,7 +17,6 @@ This rule ensures that a file has
 
 * [Some Other Book](http://example.com/other.html)
 
-<!-- Valid -->
 
 [...]
 * [An Awesome Book](http://example.com/example.html)

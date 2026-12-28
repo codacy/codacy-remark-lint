@@ -1,5 +1,1 @@
-Warn when headings are too long.
-
-Options: `number`, default: `60`.
-
-Ignores Markdown syntax, only checks the plain text content.
+[`remark-lint`][github-remark-lint] rule to warn when headings are too long.

@@ -1,2 +1,2 @@
-Warn when duplicate headings are found, but only when on the same level,
-“in” the same section.
+[`remark-lint`][github-remark-lint] rule to warn when the same text is used in multiple headings
+in a section.

@@ -30,10 +30,10 @@
         "name": "remark-lint-blockquote-indentation"
       }
     ],
-    "description": "Warn when block quotes are indented too much or too little.",
+    "description": "remark-lint rule to check whitespace after block quote markers",
     "patternId": "remark-lint-blockquote-indentation",
     "timeToFix": 5,
-    "title": "Warn when block quotes are indented too much or too little."
+    "title": "remark-lint rule to check whitespace after block quote markers"
   },
   {
     "description": "Ensure that your Markdown TOC is correct",
@@ -48,10 +48,10 @@
         "name": "remark-lint-checkbox-character-style"
       }
     ],
-    "description": "Warn when list item checkboxes violate a given style.",
+    "description": "remark-lint rule to check list item checkbox characters",
     "patternId": "remark-lint-checkbox-character-style",
     "timeToFix": 5,
-    "title": "Warn when list item checkboxes violate a given style."
+    "title": "remark-lint rule to check list item checkbox characters"
   },
   {
     "description": "remark-lint rule to warn when too much whitespace follows list item checkboxes",
@@ -72,10 +72,10 @@
         "name": "remark-lint-code-block-style"
       }
     ],
-    "description": "Warn when code blocks do not adhere to a given style.",
+    "description": "remark-lint rule to warn when code blocks do not adhere to a given style",
     "patternId": "remark-lint-code-block-style",
     "timeToFix": 5,
-    "title": "Warn when code blocks do not adhere to a given style."
+    "title": "remark-lint rule to warn when code blocks do not adhere to a given style"
   },
   {
     "description": "remark-lint rule to check for accidental bracket and paren mixup for images and links",
@@ -108,10 +108,10 @@
         "name": "remark-lint-emphasis-marker"
       }
     ],
-    "description": "Warn for violating emphasis markers.",
+    "description": "remark-lint rule to warn when emphasis markers violate the given style",
     "patternId": "remark-lint-emphasis-marker",
     "timeToFix": 5,
-    "title": "Warn for violating emphasis markers."
+    "title": "remark-lint rule to warn when emphasis markers violate the given style"
   },
   {
     "description": "remark-lint rule to warn when fenced code blocks occur without language flag",
@@ -132,10 +132,10 @@
         "name": "remark-lint-fenced-code-marker"
       }
     ],
-    "description": "Warn for violating fenced code markers.",
+    "description": "remark-lint rule to warn when fenced code markers violate the given style",
     "patternId": "remark-lint-fenced-code-marker",
     "timeToFix": 5,
-    "title": "Warn for violating fenced code markers."
+    "title": "remark-lint rule to warn when fenced code markers violate the given style"
   },
   {
     "description": "remark-lint rule to warn when the file’s extension violates the given style",
@@ -162,10 +162,10 @@
         "name": "remark-lint-first-heading-level"
       }
     ],
-    "description": "Warn when the first heading has a level other than a specified value.",
+    "description": "remark-lint rule to warn when the first heading has a level other than a specified value",
     "patternId": "remark-lint-first-heading-level",
     "timeToFix": 5,
-    "title": "Warn when the first heading has a level other than a specified value."
+    "title": "remark-lint rule to warn when the first heading has a level other than a specified value"
   },
   {
     "description": "Validate Markdown frontmatter YAML against an associated JSON schema — remark-lint rule plugin",
@@ -174,6 +174,12 @@
     "title": "Validate Markdown frontmatter YAML against an associated JSON schema — remark-lint rule plugin"
   },
   {
+    "parameters": [
+      {
+        "description": "remark-lint-hard-break-spaces",
+        "name": "remark-lint-hard-break-spaces"
+      }
+    ],
     "description": "remark-lint rule to warn when too many spaces are used to create a hard break",
     "patternId": "remark-lint-hard-break-spaces",
     "timeToFix": 5,
@@ -186,10 +192,10 @@
     "title": "Ensure that your Markdown headings capitalization is correct"
   },
   {
-    "description": "Warn when headings increment with more than 1 level at a time.",
+    "description": "remark-lint rule to warn when headings increment with more than 1 level at a time",
     "patternId": "remark-lint-heading-increment",
     "timeToFix": 5,
-    "title": "Warn when headings increment with more than 1 level at a time."
+    "title": "remark-lint rule to warn when headings increment with more than 1 level at a time"
   },
   {
     "description": "A remark-lint rule to check the length of headings.",
@@ -198,10 +204,16 @@
     "title": "A remark-lint rule to check the length of headings."
   },
   {
-    "description": "Warn when a heading does not conform to a given style.",
+    "parameters": [
+      {
+        "description": "remark-lint-heading-style",
+        "name": "remark-lint-heading-style"
+      }
+    ],
+    "description": "remark-lint rule to warn when heading style violates the given style",
     "patternId": "remark-lint-heading-style",
     "timeToFix": 5,
-    "title": "Warn when a heading does not conform to a given style."
+    "title": "remark-lint rule to warn when heading style violates the given style"
   },
   {
     "description": "Prevents non-breaking spaces from breaking headings",
@@ -216,10 +228,16 @@
     "title": "remark-lint rule to warn when headings have too many or too few words"
   },
   {
-    "description": "Warn when linebreaks violate a given or detected style.",
+    "parameters": [
+      {
+        "description": "remark-lint-linebreak-style",
+        "name": "remark-lint-linebreak-style"
+      }
+    ],
+    "description": "remark-lint rule to warn when linebreaks violate a given or detected style",
     "patternId": "remark-lint-linebreak-style",
     "timeToFix": 5,
-    "title": "Warn when linebreaks violate a given or detected style."
+    "title": "remark-lint rule to warn when linebreaks violate a given or detected style"
   },
   {
     "parameters": [
@@ -228,10 +246,10 @@
         "name": "remark-lint-link-title-style"
       }
     ],
-    "description": "Warn when link and definition titles occur with incorrect quotes.",
+    "description": "remark-lint rule to warn when link and definition titles occur with incorrect quotes",
     "patternId": "remark-lint-link-title-style",
     "timeToFix": 5,
-    "title": "Warn when link and definition titles occur with incorrect quotes."
+    "title": "remark-lint rule to warn when link and definition titles occur with incorrect quotes"
   },
   {
     "description": "remark-lint rule to warn when list item bullets are indented",
@@ -252,10 +270,10 @@
         "name": "remark-lint-list-item-indent"
       }
     ],
-    "description": "Warn when the spacing between a list item’s bullet and its content violates",
+    "description": "remark-lint rule to check the spacing between list item bullets and content",
     "patternId": "remark-lint-list-item-indent",
     "timeToFix": 5,
-    "title": "Warn when the spacing between a list item’s bullet and its content violates"
+    "title": "remark-lint rule to check the spacing between list item bullets and content"
   },
   {
     "description": "remark-lint rule to warn when list looseness is incorrect",
@@ -282,10 +300,10 @@
         "name": "remark-lint-maximum-heading-length"
       }
     ],
-    "description": "Warn when headings are too long.",
+    "description": "remark-lint rule to warn when headings are too long",
     "patternId": "remark-lint-maximum-heading-length",
     "timeToFix": 5,
-    "title": "Warn when headings are too long."
+    "title": "remark-lint rule to warn when headings are too long"
   },
   {
     "parameters": [
@@ -294,10 +312,10 @@
         "name": "remark-lint-maximum-line-length"
       }
     ],
-    "description": "Warn when lines are too long.",
+    "description": "remark-lint rule to warn when lines are too long",
     "patternId": "remark-lint-maximum-line-length",
     "timeToFix": 5,
-    "title": "Warn when lines are too long."
+    "title": "remark-lint rule to warn when lines are too long"
   },
   {
     "parameters": [
@@ -342,12 +360,6 @@
     "title": "remark-lint rule to check that mdx jsx attributes are unique"
   },
   {
-    "description": "Warn for autolinks without protocol.",
-    "patternId": "remark-lint-no-auto-link-without-protocol",
-    "timeToFix": 5,
-    "title": "Warn for autolinks without protocol."
-  },
-  {
     "description": "remark-lint rule to warn when block quotes have blank lines without markers",
     "patternId": "remark-lint-no-blockquote-without-marker",
     "timeToFix": 5,
@@ -384,16 +396,16 @@
     "title": "remark-lint rule to warn on duplicate definitions"
   },
   {
-    "description": "Warn when duplicate headings are found.",
+    "description": "remark-lint rule to warn on duplicate headings",
     "patternId": "remark-lint-no-duplicate-headings",
     "timeToFix": 5,
-    "title": "Warn when duplicate headings are found."
+    "title": "remark-lint rule to warn on duplicate headings"
   },
   {
-    "description": "Warn when duplicate headings are found, but only when on the same level,",
+    "description": "remark-lint rule to warn on duplicate headings in a section",
     "patternId": "remark-lint-no-duplicate-headings-in-section",
     "timeToFix": 5,
-    "title": "Warn when duplicate headings are found, but only when on the same level,"
+    "title": "remark-lint rule to warn on duplicate headings in a section"
   },
   {
     "description": "remark-lint rule to warn when emphasis or importance is used instead of a heading",
@@ -408,10 +420,10 @@
     "title": "Checks that all markdown titles have a content"
   },
   {
-    "description": "Warn for empty URLs in links and images.",
+    "description": "remark-lint rule to warn on empty URLs in links and images",
     "patternId": "remark-lint-no-empty-url",
     "timeToFix": 5,
-    "title": "Warn for empty URLs in links and images."
+    "title": "remark-lint rule to warn on empty URLs in links and images"
   },
   {
     "description": "remark-lint rule to warn when file name start with an article",
@@ -426,6 +438,12 @@
     "title": "remark-lint rule to warn when file names contain consecutive dashes"
   },
   {
+    "parameters": [
+      {
+        "description": "remark-lint-no-file-name-irregular-characters",
+        "name": "remark-lint-no-file-name-irregular-characters"
+      }
+    ],
     "description": "remark-lint rule to warn when file names contain irregular characters",
     "patternId": "remark-lint-no-file-name-irregular-characters",
     "timeToFix": 5,
@@ -468,10 +486,10 @@
         "name": "remark-lint-no-heading-punctuation"
       }
     ],
-    "description": "Warn when a heading ends with a group of characters.",
+    "description": "remark-lint rule to warn when headings end in illegal characters",
     "patternId": "remark-lint-no-heading-punctuation",
     "timeToFix": 5,
-    "title": "Warn when a heading ends with a group of characters."
+    "title": "remark-lint rule to warn when headings end in illegal characters"
   },
   {
     "description": "remark-lint rule to check superfluous table cells",
@@ -486,8 +504,10 @@
     "title": "remark-lint rule to warn when HTML nodes are used"
   },
   {
+    "description": "remark-lint-no-inline-padding",
     "patternId": "remark-lint-no-inline-padding",
-    "timeToFix": 5
+    "timeToFix": 5,
+    "title": "remark-lint-no-inline-padding"
   },
   {
     "description": "remark-lint rule to warn when URLs without angle brackets are used",
@@ -496,10 +516,10 @@
     "title": "remark-lint rule to warn when URLs without angle brackets are used"
   },
   {
-    "description": "Warn when missing blank lines before block content (and frontmatter",
+    "description": "remark-lint rule to warn when missing blank lines",
     "patternId": "remark-lint-no-missing-blank-lines",
     "timeToFix": 5,
-    "title": "Warn when missing blank lines before block content (and frontmatter"
+    "title": "remark-lint rule to warn when missing blank lines"
   },
   {
     "parameters": [
@@ -508,10 +528,10 @@
         "name": "remark-lint-no-multiple-toplevel-headings"
       }
     ],
-    "description": "Warn when multiple top level headings are used.",
+    "description": "remark-lint rule to warn when multiple top level headings are used",
     "patternId": "remark-lint-no-multiple-toplevel-headings",
     "timeToFix": 5,
-    "title": "Warn when multiple top level headings are used."
+    "title": "remark-lint rule to warn when multiple top level headings are used"
   },
   {
     "description": "remark-lint rule to warn when the content in paragraphs are indented",
@@ -556,10 +576,10 @@
     "title": "remark-lint rule to warn when hard tabs are used instead of spaces"
   },
   {
-    "description": "Warn when references to undefined definitions are found.",
+    "description": "remark-lint rule to warn when references to undefined definitions are found",
     "patternId": "remark-lint-no-undefined-references",
     "timeToFix": 5,
-    "title": "Warn when references to undefined definitions are found."
+    "title": "remark-lint rule to warn when references to undefined definitions are found"
   },
   {
     "description": "remark-lint rule to check that full reference images can be collapsed",
@@ -586,10 +606,10 @@
         "name": "remark-lint-ordered-list-marker-style"
       }
     ],
-    "description": "Warn when the list item marker style of ordered lists violate a given style.",
+    "description": "remark-lint rule to warn when the markers of ordered lists violate a given style",
     "patternId": "remark-lint-ordered-list-marker-style",
     "timeToFix": 5,
-    "title": "Warn when the list item marker style of ordered lists violate a given style."
+    "title": "remark-lint rule to warn when the markers of ordered lists violate a given style"
   },
   {
     "parameters": [
@@ -598,12 +618,18 @@
         "name": "remark-lint-ordered-list-marker-value"
       }
     ],
-    "description": "Warn when the list item marker values of ordered lists violate a given",
+    "description": "remark-lint rule to check the marker value of ordered lists",
     "patternId": "remark-lint-ordered-list-marker-value",
     "timeToFix": 5,
-    "title": "Warn when the list item marker values of ordered lists violate a given"
+    "title": "remark-lint rule to check the marker value of ordered lists"
   },
   {
+    "parameters": [
+      {
+        "description": "remark-lint-rule-style",
+        "name": "remark-lint-rule-style"
+      }
+    ],
     "description": "remark-lint rule to warn when horizontal rules violate a given style",
     "patternId": "remark-lint-rule-style",
     "timeToFix": 5,
@@ -628,10 +654,10 @@
         "name": "remark-lint-strong-marker"
       }
     ],
-    "description": "Warn for violating importance (strong) markers.",
+    "description": "remark-lint rule to warn when importance (strong) markers violate the given style",
     "patternId": "remark-lint-strong-marker",
     "timeToFix": 5,
-    "title": "Warn for violating importance (strong) markers."
+    "title": "remark-lint rule to warn when importance (strong) markers violate the given style"
   },
   {
     "parameters": [
@@ -640,16 +666,16 @@
         "name": "remark-lint-table-cell-padding"
       }
     ],
-    "description": "Warn when table cells are incorrectly padded.",
+    "description": "remark-lint rule to warn when table cells are incorrectly padded",
     "patternId": "remark-lint-table-cell-padding",
     "timeToFix": 5,
-    "title": "Warn when table cells are incorrectly padded."
+    "title": "remark-lint rule to warn when table cells are incorrectly padded"
   },
   {
-    "description": "Warn when table pipes are not aligned.",
+    "description": "remark-lint rule to warn when table pipes are not aligned",
     "patternId": "remark-lint-table-pipe-alignment",
     "timeToFix": 5,
-    "title": "Warn when table pipes are not aligned."
+    "title": "remark-lint rule to warn when table pipes are not aligned"
   },
   {
     "description": "remark-lint rule to warn when table rows are not fenced with pipes",
@@ -664,10 +690,10 @@
         "name": "remark-lint-unordered-list-marker-style"
       }
     ],
-    "description": "Warn when the list item marker style of unordered lists violate a given",
+    "description": "remark-lint rule to warn when markers of unordered lists violate a given style",
     "patternId": "remark-lint-unordered-list-marker-style",
     "timeToFix": 5,
-    "title": "Warn when the list item marker style of unordered lists violate a given"
+    "title": "remark-lint rule to warn when markers of unordered lists violate a given style"
   },
   {
     "description": "A remark-lint rule to check each paragraph using write-good.",

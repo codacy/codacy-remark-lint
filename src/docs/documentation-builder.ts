@@ -35,37 +35,24 @@ export function getAllRules(): ReadonlyArray<Rule> {
   return parsedRules;
 }
 
+// Rules a preset includes are its `remark-lint-*` dependencies. Reading
+// package.json works for both CommonJS and ESM presets, unlike scanning index.js.
 export function remarkPresetLintRecommended(): ReadonlyArray<string> {
-  const presetPatternRequireNameRegex = /require\(\'(.+)\'\)/;
-
   const defaultsList = defaultPresetRules.reduce(
     (listOfDefaultPatterns: ReadonlyArray<string>, preset: string) => {
-      const presetDefinitionFileLocation = path.join(
-        remarkLintPath,
-        preset,
-        'index.js'
+      const packageJsonPath = path.join(remarkLintPath, preset, 'package.json');
+      const presetPackage = JSON.parse(
+        fs.readFileSync(packageJsonPath, 'utf8')
+      ) as { readonly dependencies?: Readonly<Record<string, string>> };
+
+      const presetRuleIds = Object.keys(
+        presetPackage.dependencies || {}
+      ).filter(
+        (ruleId) =>
+          ruleId.startsWith('remark-lint-') && !ignoredRules.includes(ruleId)
       );
-      const presetDefinitionFileContent = fs
-        .readFileSync(presetDefinitionFileLocation)
-        .toString();
 
-      const presetPatternIds = presetDefinitionFileContent
-        .split('\n')
-        .map((line: string) => {
-          const patternName = line.match(presetPatternRequireNameRegex);
-          if (patternName) {
-            return patternName[1];
-          }
-          return undefined;
-        })
-        .filter(
-          (ruleId) =>
-            ruleId !== undefined &&
-            ruleId !== 'remark-lint' &&
-            !ignoredRules.includes(ruleId)
-        ) as ReadonlyArray<string>;
-
-      return listOfDefaultPatterns.concat(...presetPatternIds);
+      return listOfDefaultPatterns.concat(...presetRuleIds);
     },
     []
   );

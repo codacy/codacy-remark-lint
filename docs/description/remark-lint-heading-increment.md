@@ -1,1 +1,2 @@
-Warn when headings increment with more than 1 level at a time.
+[`remark-lint`][github-remark-lint] rule to warn when heading ranks increment with more than
+1 at a time.

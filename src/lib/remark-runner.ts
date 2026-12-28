@@ -1,7 +1,8 @@
 import extensions from 'markdown-extensions';
-import remark from 'remark';
-import { Settings } from 'unified';
-import unifiedEngine from 'unified-engine';
+import { remark } from 'remark';
+import type { PluggableList } from 'unified';
+
+import { engine as unifiedEngine } from 'unified-engine';
 import { VFile } from 'vfile';
 import { VFileMessage } from 'vfile-message';
 import configFromCodacy, {
@@ -49,6 +50,14 @@ export default function run(
     ? getCodacyConfiguration(codacyConfigPath)
     : EmptyConfiguration;
 
+  // unified-engine resolves string names at runtime; the typings only model function plugins
+  const defaultPlugins = [
+    'remark-preset-lint-recommended',
+    'remark-gfm',
+    ['remark-lint-list-item-indent', false],
+    ['remark-lint-ordered-list-marker-value', 'ordered']
+  ] as unknown as PluggableList;
+
   const remarkLocalDefaults = {
     packageField: 'remarkConfig',
     pluginPrefix: 'remark',
@@ -61,12 +70,7 @@ export default function run(
     : {
         ...remarkLocalDefaults,
         defaultConfig: {
-          plugins: [
-            'remark-preset-lint-recommended',
-            ['remark-footnotes', { inlineNotes: true }],
-            ['remark-lint-list-item-indent', false],
-            ['remark-lint-ordered-list-marker-value', 'ordered']
-          ]
+          plugins: defaultPlugins
         }
       };
   return new Promise((resolve, reject) => {
@@ -80,18 +84,22 @@ export default function run(
         out: false,
         processor: remark(),
         quiet: true,
-        reporter: (vFiles: ReadonlyArray<VFile>, _: Settings) => {
+        reporter: (vFiles: ReadonlyArray<VFile>) => {
           resolve(getCodacyIssues(vFiles));
           return '';
         },
         silentlyIgnore: true
       },
       (
-        error: Error | null,
-        code: 0 | 1,
-        context: unifiedEngine.CallbackContext
+        error: Error | null | undefined,
+        code: 0 | 1 | undefined,
+        context: unknown
       ) => {
-        const analysisFailure = callback(error, code, context);
+        const analysisFailure = callback(
+          error ?? null,
+          code,
+          context as object | undefined
+        );
         if (analysisFailure) {
           return reject(analysisFailure);
         }
@@ -125,7 +133,6 @@ function onError(
   };
 }
 
-
 function getCodacyIssues(
   results: ReadonlyArray<VFile>
 ): ReadonlyArray<CodacyIssue | FileError> {
@@ -151,7 +158,7 @@ function getCodacyIssue(
   } else {
     return {
       file: path,
-      line: msg.location.start.line || msg.line || 1,
+      line: msg.line || 1,
       message: `${msg.ruleId ? `[${msg.ruleId}] ` : ''}${msg.reason}`,
       patternId: `${msg.source}-${msg.ruleId}`
     };

@@ -19,19 +19,21 @@ test('run analysis when codacy config file is not found but has .remarkrc', asyn
       file: 'README.md',
       line: 7,
       message:
-        '[no-undefined-references] Found reference to undefined definition',
+        '[no-undefined-references] Unexpected reference to undefined definition, expected corresponding definition (`world`) for a link or escaped opening bracket (`\\[`) for regular text',
       patternId: 'remark-lint-no-undefined-references'
     },
     {
       file: 'README.md',
       line: 10,
-      message: '[ordered-list-marker-value] Marker should be `1`, was `2`',
+      message:
+        '[ordered-list-marker-value] Unexpected ordered list item value `2`, expected `1`',
       patternId: 'remark-lint-ordered-list-marker-value'
     },
     {
       file: 'README.md',
       line: 11,
-      message: '[ordered-list-marker-value] Marker should be `1`, was `3`',
+      message:
+        '[ordered-list-marker-value] Unexpected ordered list item value `3`, expected `1`',
       patternId: 'remark-lint-ordered-list-marker-value'
     }
   ]);
@@ -55,19 +57,21 @@ test('run analysis when codacy config file is found with only files', async (t) 
       file: 'SUMMARY.md',
       line: 7,
       message:
-        '[no-undefined-references] Found reference to undefined definition',
+        '[no-undefined-references] Unexpected reference to undefined definition, expected corresponding definition (`world`) for a link or escaped opening bracket (`\\[`) for regular text',
       patternId: 'remark-lint-no-undefined-references'
     },
     {
       file: 'SUMMARY.md',
       line: 10,
-      message: '[ordered-list-marker-value] Marker should be `1`, was `2`',
+      message:
+        '[ordered-list-marker-value] Unexpected ordered list item value `2`, expected `1`',
       patternId: 'remark-lint-ordered-list-marker-value'
     },
     {
       file: 'SUMMARY.md',
       line: 11,
-      message: '[ordered-list-marker-value] Marker should be `1`, was `3`',
+      message:
+        '[ordered-list-marker-value] Unexpected ordered list item value `3`, expected `1`',
       patternId: 'remark-lint-ordered-list-marker-value'
     }
   ]);
@@ -93,14 +97,29 @@ test('run analysis when codacy config file is found with files and patterns', as
     {
       file: 'SUMMARY.md',
       line: 10,
-      message: '[ordered-list-marker-value] Marker should be `1`, was `2`',
+      message:
+        '[ordered-list-marker-value] Unexpected ordered list item value `2`, expected `1`',
       patternId: 'remark-lint-ordered-list-marker-value'
     },
     {
       file: 'SUMMARY.md',
       line: 11,
-      message: '[ordered-list-marker-value] Marker should be `1`, was `3`',
+      message:
+        '[ordered-list-marker-value] Unexpected ordered list item value `3`, expected `1`',
       patternId: 'remark-lint-ordered-list-marker-value'
     }
   ]);
+});
+
+test('footnotes are not reported as undefined references when the repo rc enables remark-gfm', async (t) => {
+  const testsPath = path.join(
+    process.cwd(),
+    'test_samples/repositories/footnotes'
+  );
+  const results = await run({
+    getCodacyConfiguration: () => EmptyConfiguration,
+    sourcePath: testsPath
+  });
+
+  t.deepEqual(results, []);
 });

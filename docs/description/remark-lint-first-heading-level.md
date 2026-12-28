@@ -1,3 +1,1 @@
-Warn when the first heading has a level other than a specified value.
-
-Options: `number`, default: `1`.
+[`remark-lint`][github-remark-lint] rule to warn when the first heading has an unexpected rank.

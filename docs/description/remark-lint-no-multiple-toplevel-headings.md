@@ -1,3 +1,1 @@
-Warn when multiple top level headings are used.
-
-Options: `number`, default: `1`.
+[`remark-lint`][github-remark-lint] rule to warn when top-level headings are used multiple times.
