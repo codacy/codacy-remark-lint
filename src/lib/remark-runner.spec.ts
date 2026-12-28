@@ -209,3 +209,18 @@ test('footnotes are not reported as undefined references in a configured analysi
 
   t.deepEqual(results, []);
 });
+
+test('configured analysis accepts plugins given as an object of options', async (t) => {
+  const testsPath = path.join(
+    process.cwd(),
+    'test_samples/repositories/footnotes'
+  );
+  const results = await run({
+    getCodacyConfiguration: () => ({
+      config: { plugins: { 'remark-lint-no-undefined-references': true } }
+    }),
+    sourcePath: testsPath
+  });
+
+  t.deepEqual(results, []);
+});

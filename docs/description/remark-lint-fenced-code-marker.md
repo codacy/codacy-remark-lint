@@ -21,3 +21,13 @@ Configuration (TypeScript type).
 ```ts
 type Options = Marker | 'consistent'
 ```
+
+## Marker
+
+Marker (TypeScript type).
+
+###### Type
+
+```ts
+type Marker = '`' | '~'
+```

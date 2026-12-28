@@ -14,3 +14,13 @@ Configuration (TypeScript type).
 ```ts
 type Options = Depth
 ```
+
+## Depth
+
+Depth (TypeScript type).
+
+###### Type
+
+```ts
+type Depth = 1 | 2 | 3 | 4 | 5 | 6
+```

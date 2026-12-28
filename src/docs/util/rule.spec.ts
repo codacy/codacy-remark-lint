@@ -138,3 +138,41 @@ test('description keeps the option types and leaves inline code and code-spannin
   t.true(rule?.description.includes("type Options = Style | 'consistent'"));
   t.false(rule?.description.includes('Not included.'));
 });
+
+test('description includes the types that the option types refer to', (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rule-doc-'));
+  fs.writeFileSync(
+    path.join(dir, 'package.json'),
+    JSON.stringify({ description: 'Example rule' })
+  );
+  fs.writeFileSync(
+    path.join(dir, 'README.md'),
+    [
+      '# remark-lint-example',
+      '',
+      '## API',
+      '',
+      '### `Options`',
+      '',
+      '```ts',
+      "type Options = Marker | 'consistent'",
+      '```',
+      '',
+      '### `Marker`',
+      '',
+      '```ts',
+      "type Marker = '*' | '_'",
+      '```',
+      '',
+      '## Examples',
+      '',
+      'Not included.'
+    ].join('\n')
+  );
+
+  const rule = ruleSync(dir);
+  fs.rmSync(dir, { recursive: true, force: true });
+
+  t.true(rule?.description.includes("type Marker = '*' | '_'"));
+  t.false(rule?.description.includes('Not included.'));
+});

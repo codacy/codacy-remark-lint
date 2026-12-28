@@ -21,3 +21,15 @@ Configuration (TypeScript type).
 ```ts
 type Options = Styles | 'consistent'
 ```
+
+## Styles
+
+Styles (TypeScript type).
+
+###### Fields
+
+* `checked` (`'X'`, `'x'`, or `'consistent'`, default: `'consistent'`)
+  — preferred style to use for checked checkboxes
+* `unchecked` (`'␉'` (a tab), `'␠'` (a space), or `'consistent'`, default:
+  `'consistent'`)
+  — preferred style to use for unchecked checkboxes

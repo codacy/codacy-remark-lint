@@ -76,15 +76,29 @@ function entryName(entry: unknown): string | undefined {
   return typeof name === 'string' ? name : undefined;
 }
 
+// Plugins as a list of entries, whichever form the configuration uses. The
+// object form (name to options) becomes [name, options] entries, as the engine
+// reads it.
+function pluginEntries(plugins: unknown): ReadonlyArray<unknown> {
+  if (Array.isArray(plugins)) {
+    return plugins as ReadonlyArray<unknown>;
+  }
+  if (plugins && typeof plugins === 'object') {
+    return Object.entries(plugins as Readonly<Record<string, unknown>>);
+  }
+  return [];
+}
+
 // Adds the parsers a configuration does not already list, so a repository's
 // own choice of footnote options still wins.
-function withParsers(plugins: ReadonlyArray<unknown>): ReadonlyArray<unknown> {
-  const listed = plugins.map(entryName);
+function withParsers(plugins: unknown): ReadonlyArray<unknown> {
+  const entries = pluginEntries(plugins);
+  const listed = entries.map(entryName);
   const missing = parserPlugins.filter(
     ([name]) =>
       !listed.includes(name) && !listed.includes(name.replace(/^remark-/, ''))
   );
-  return [...missing, ...plugins];
+  return [...missing, ...entries];
 }
 
 function resolvePlugins(plugins: unknown): PluggableList {

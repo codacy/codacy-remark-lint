@@ -204,20 +204,40 @@ function withReadmeSections(filePath: string, description: string): string {
   const links = referenceLinks(readme);
   const prepare = (text: string): string =>
     stripAnchorLinks(resolveReferenceLinks(text, links));
+  const optionTexts = readmeOptionSections
+    .filter((heading) => !description.includes(`## ${heading}`))
+    .map((heading) => readmeSubsection(readme, heading))
+    .filter(isText);
+  // Types the option types refer to, such as `Marker` in `type Options = Marker`,
+  // are documented in their own subsections, so they come too.
+  const typeNames = optionTexts
+    .flatMap((text) => text.match(/\b[A-Z][A-Za-z]+\b/g) ?? [])
+    .filter(
+      (name, index, names) =>
+        names.indexOf(name) === index &&
+        !readmeOptionSections.includes(name) &&
+        !description.includes(`## ${name}`)
+    );
+  const typeTexts = typeNames
+    .map((name) => readmeSubsection(readme, name))
+    .filter(isText);
   const sections = [
     ...readmeDetailSections
       .filter((heading) => !description.includes(`## ${heading}`))
       .map((heading) => readmeSection(readme, heading)),
-    ...readmeOptionSections
-      .filter((heading) => !description.includes(`## ${heading}`))
-      .map((heading) => readmeSubsection(readme, heading))
+    ...optionTexts,
+    ...typeTexts
   ]
-    .filter((section): section is string => section !== undefined)
+    .filter(isText)
     .map(prepare);
 
   return [prepare(description), ...sections]
     .filter((part) => part.length > 0)
     .join('\n\n');
+}
+
+function isText(section: string | undefined): section is string {
+  return section !== undefined;
 }
 
 function readmeSection(readme: string, heading: string): string | undefined {

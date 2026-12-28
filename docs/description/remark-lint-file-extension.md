@@ -17,3 +17,13 @@ Configuration (TypeScript type).
   — allow no file extension such as `AUTHORS` or `LICENSE`
 * `extensions` (`Extensions`, default: `['mdx', 'md']`)
   — allowed file extension(s)
+
+## Extensions
+
+File extension(s) (TypeScript type).
+
+###### Type
+
+```ts
+type Extensions = Array<string> | string
+```
