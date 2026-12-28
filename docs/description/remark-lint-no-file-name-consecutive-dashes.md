@@ -1,1 +1,1 @@
-[`remark-lint`][github-remark-lint] rule to warn when file names contain consecutive dashes.
+[`remark-lint`](https://github.com/remarkjs/remark-lint) rule to warn when file names contain consecutive dashes.

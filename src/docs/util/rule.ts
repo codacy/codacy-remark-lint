@@ -40,7 +40,7 @@ function ruleSync(filePath: string): Rule | undefined {
       findDefault(optionsLine) ??
       findSourceDefault(filePath) ??
       findReadmeOptionsDefault(filePath),
-    description: trim(description),
+    description: trim(withReadmeSections(filePath, description)),
     ruleId,
     title
   };
@@ -167,6 +167,67 @@ function getDescriptionFromReadme(filePath: string): string {
   }
 
   return getPackageJsonDescription(filePath);
+}
+
+// Sections of the README that explain a rule beyond its one-line summary.
+const readmeDetailSections: ReadonlyArray<string> = ['Recommendation', 'Fix'];
+
+// Adds the README's detail sections, skipping any the description already has.
+function withReadmeSections(filePath: string, description: string): string {
+  const readmePath = path.join(filePath, 'README.md');
+  if (!fs.existsSync(readmePath)) {
+    return description;
+  }
+
+  const readme = fs.readFileSync(readmePath, 'utf-8');
+  const links = referenceLinks(readme);
+  const sections = readmeDetailSections
+    .filter((heading) => !description.includes(`## ${heading}`))
+    .map((heading) => readmeSection(readme, heading))
+    .filter((section): section is string => section !== undefined)
+    .map((section) => resolveReferenceLinks(section, links));
+
+  return [resolveReferenceLinks(description, links), ...sections]
+    .filter((part) => part.length > 0)
+    .join('\n\n');
+}
+
+function readmeSection(readme: string, heading: string): string | undefined {
+  const lines = readme.split('\n');
+  const start = lines.findIndex((line) => line === `## ${heading}`);
+  if (start === -1) {
+    return undefined;
+  }
+
+  const rest = lines.slice(start + 1);
+  const end = rest.findIndex((line) => line.startsWith('## '));
+  const body = end === -1 ? rest : rest.slice(0, end);
+
+  return [`## ${heading}`, ...body].join('\n').trim();
+}
+
+// Link definitions such as `[name]: https://…`, usually at the end of a README.
+function referenceLinks(readme: string): ReadonlyMap<string, string> {
+  const definitions = readme
+    .split('\n')
+    .map((line) => /^\[([^\]]+)\]:\s*(\S+)\s*$/.exec(line))
+    .filter((match): match is RegExpExecArray => match !== null)
+    .map((match): readonly [string, string] => [
+      match[1].toLowerCase(),
+      match[2]
+    ]);
+  return new Map(definitions);
+}
+
+// Turns `[text][label]` into `[text](url)`, so the text reads without the README.
+function resolveReferenceLinks(
+  text: string,
+  links: ReadonlyMap<string, string>
+): string {
+  return text.replace(/\[([^\]]+)\]\[([^\]]+)\]/g, (match, label, key) => {
+    const url = links.get(String(key).toLowerCase());
+    return url ? `[${label}](${url})` : match;
+  });
 }
 
 export default ruleSync;

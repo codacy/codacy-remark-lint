@@ -1,1 +1,1 @@
-[`remark-lint`][github-remark-lint] rule to warn when headings end in irregular characters.
+[`remark-lint`](https://github.com/remarkjs/remark-lint) rule to warn when headings end in irregular characters.

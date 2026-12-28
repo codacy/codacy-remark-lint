@@ -1,1 +1,1 @@
-[`remark-lint`][github-remark-lint] rule to warn for superfluous table cells.
+[`remark-lint`](https://github.com/remarkjs/remark-lint) rule to warn for superfluous table cells.

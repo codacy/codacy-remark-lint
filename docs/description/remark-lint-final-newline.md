@@ -1,1 +1,11 @@
-[`remark-lint`][github-remark-lint] rule to warn when a final line ending is missing.
+[`remark-lint`](https://github.com/remarkjs/remark-lint) rule to warn when a final line ending is missing.
+
+## Recommendation
+
+Turn this rule on.
+See [StackExchange][] for more info.
+
+## Fix
+
+[`remark-stringify`](https://github.com/remarkjs/remark/tree/main/packages/remark-stringify)
+always adds final line endings.

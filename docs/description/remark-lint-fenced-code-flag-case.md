@@ -1,4 +1,4 @@
-This is a [remark-lint][1] rule to warn when fenced code blocks have
+This is a [remark-lint](https://github.com/remarkjs/remark-lint) rule to warn when fenced code blocks have
 inconsistent or improperly cased language flags. Also comes with full unicode
 support.
 
