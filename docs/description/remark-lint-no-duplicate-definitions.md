@@ -1,4 +1,5 @@
-# remark-lint-no-duplicate-definitions
+[`remark-lint`](https://github.com/remarkjs/remark-lint) rule to warn when identifiers are defined multiple times.
 
+## Recommendation
 
-[`remark-lint`][github-remark-lint] rule to warn when identifiers are defined multiple times.
+It’s a mistake when the same identifier is defined multiple times.

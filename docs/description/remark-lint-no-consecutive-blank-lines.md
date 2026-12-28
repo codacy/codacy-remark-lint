@@ -1,4 +1,11 @@
-# remark-lint-no-consecutive-blank-lines
+[`remark-lint`](https://github.com/remarkjs/remark-lint) rule to warn when multiple blank lines are used.
 
+## Recommendation
 
-[`remark-lint`][github-remark-lint] rule to warn when multiple blank lines are used.
+More than one blank line has no effect between blocks.
+
+## Fix
+
+[`remark-stringify`](https://github.com/remarkjs/remark/tree/main/packages/remark-stringify) adds exactly one blank line
+between any block.
+It has a `join` option to configure more complex cases.

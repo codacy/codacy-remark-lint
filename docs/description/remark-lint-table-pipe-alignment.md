@@ -1,20 +1,30 @@
-Warn when table pipes are not aligned.
+[`remark-lint`](https://github.com/remarkjs/remark-lint) rule to warn when GFM table cells are aligned inconsistently.
+
+## Recommendation
+
+While aligning table dividers improves their legibility,
+it is somewhat hard to maintain manually,
+especially for tables with many rows.
 
 ## Fix
 
-[`remark-stringify`](https://github.com/remarkjs/remark/tree/HEAD/packages/remark-stringify)
-tries to align tables by default.
-Pass
-[`paddedTable: false`](https://github.com/remarkjs/remark/tree/HEAD/packages/remark-stringify#optionspaddedtable)
-to not align cells.
+[`remark-stringify`](https://github.com/remarkjs/remark/tree/main/packages/remark-stringify) with
+[`remark-gfm`](https://github.com/remarkjs/remark-gfm) aligns table cell dividers by default.
+Pass `tablePipeAlign: false` to use a more compact style.
 
-Aligning cells perfectly is impossible as some characters (such as emoji or
-Chinese characters) are rendered differently in different browsers,
-terminals, and editors.
-You can pass your own
-[`stringLength`](https://github.com/remarkjs/remark/tree/HEAD/packages/remark-stringify#optionsstringlength)
-function to customize how cells are aligned.
-In that case, this rule must be turned off.
+Aligning perfectly in all cases is not possible because whether characters
+look aligned or not depends on where the markup is shown.
+Some characters (such as emoji or Chinese characters) show smaller or bigger
+in different places.
+You can pass a `stringLength` function to `remark-gfm`,
+to align better for your use case,
+in which case this rule must be configured with the same `stringLength`.
 
-See [Using remark to fix your Markdown](https://github.com/remarkjs/remark-lint#using-remark-to-fix-your-markdown)
-on how to automatically fix warnings for this rule.
+## Options
+
+Configuration (TypeScript type).
+
+###### Properties
+
+* `stringLength` (`(value: string) => number`, optional)
+  — function to detect cell size

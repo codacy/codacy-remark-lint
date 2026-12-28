@@ -1,4 +1,5 @@
-# remark-lint-no-unused-definitions
+[`remark-lint`](https://github.com/remarkjs/remark-lint) rule to warn when unreferenced definitions are used.
 
+## Recommendation
 
-[`remark-lint`][github-remark-lint] rule to warn when unreferenced definitions are used.
+Unused definitions do not contribute anything, so they can be removed.

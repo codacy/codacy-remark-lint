@@ -1,4 +1,10 @@
-# remark-lint-no-html
+[`remark-lint`](https://github.com/remarkjs/remark-lint) rule to warn when HTML is used.
 
+## Options
 
-[`remark-lint`][github-remark-lint] rule to warn when HTML is used.
+Configuration (TypeScript type).
+
+###### Fields
+
+* `allowComments` (`boolean`, default: `true`)
+  — allow comments or not

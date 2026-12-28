@@ -1,17 +1,33 @@
-Warn for violating fenced code markers.
+[`remark-lint`](https://github.com/remarkjs/remark-lint) rule to warn when fenced code markers are
+inconsistent.
 
-Options: `` '`' ``, `'~'`, or `'consistent'`, default: `'consistent'`.
+## Recommendation
 
-`'consistent'` detects the first used fenced code marker style and warns
-when subsequent fenced code blocks use different styles.
+Tildes are uncommon.
+So it’s recommended to configure this rule with ``'`'``.
 
 ## Fix
 
-[`remark-stringify`](https://github.com/remarkjs/remark/tree/HEAD/packages/remark-stringify)
-formats fences using ``'`'`` (grave accent) by default.
-Pass
-[`fence: '~'`](https://github.com/remarkjs/remark/tree/HEAD/packages/remark-stringify#optionsfence)
-to use `~` (tilde) instead.
+[`remark-stringify`](https://github.com/remarkjs/remark/tree/main/packages/remark-stringify) formats fenced code with grave
+accents by default.
+Pass `fence: '~'` to always use tildes.
 
-See [Using remark to fix your Markdown](https://github.com/remarkjs/remark-lint#using-remark-to-fix-your-markdown)
-on how to automatically fix warnings for this rule.
+## Options
+
+Configuration (TypeScript type).
+
+###### Type
+
+```ts
+type Options = Marker | 'consistent'
+```
+
+## Marker
+
+Marker (TypeScript type).
+
+###### Type
+
+```ts
+type Marker = '`' | '~'
+```

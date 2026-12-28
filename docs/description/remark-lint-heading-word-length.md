@@ -1,32 +1,37 @@
-<!-- badges-end -->
-
-# remark-lint-heading-word-length
-
-This is a [remark-lint][1] rule to warn when headings have too many or too few
+This is a [remark-lint](https://github.com/remarkjs/remark-lint) rule to warn when headings have too many or too few
 words. Headings are split into words by the regular expression `\s`.
 
-This package is a spiritual fork of the archived [remark-lint-heading-length][2]
+This package is a spiritual fork of the archived [remark-lint-heading-length](https://github.com/zerok/remark-lint-heading-length)
 package, which has a couple of flaws.
 
----
 
-<!-- remark-ignore-start -->
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
-- [Install](#install)
-- [Usage](#usage)
-  - [Via API](#via-api)
-  - [Via remark-cli](#via-remark-cli)
-  - [Via unified configuration](#via-unified-configuration)
-- [API](#api)
-  - [Options](#options)
-- [Examples](#examples)
-  - [`ok.md`](#okmd)
-  - [`not-ok.md`](#not-okmd)
-- [Related](#related)
-- [Contributing and Support](#contributing-and-support)
-  - [Contributors](#contributors)
 
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-<!-- remark-ignore-end -->
+
+
+<br />
+
+## Options
+
+This rule supports [standard configuration](https://github.com/remarkjs/remark-lint#configure) that all remark lint rules accept
+(such as `false` to turn it off or `[1, options]` to configure it).
+
+Additionally, this plugin recognizes the following options:
+
+#### `minimumWords`
+
+Valid values: `false` | `number`\
+Default: `1`
+
+The minimum number of words required in a heading.
+
+Set to `false` to prevent minimum word length checks.
+
+#### `maximumWords`
+
+Valid values: `false` | `number`\
+Default: `10`
+
+The maximum number of words allowed in a heading.
+
+Set to `false` (or `Infinity`) to prevent maximum word length checks.

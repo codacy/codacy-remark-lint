@@ -1,21 +1,35 @@
-Warn when list item checkboxes violate a given style.
+[`remark-lint`](https://github.com/remarkjs/remark-lint) rule to warn when list item checkboxes violate a given
+style.
 
-Options: `Object` or `'consistent'`, default: `'consistent'`.
+## Recommendation
 
-`'consistent'` detects the first used checked and unchecked checkbox
-styles and warns when subsequent checkboxes use different styles.
-
-Styles can also be passed in like so:
-
-```js
-{checked: 'x', unchecked: ' '}
-```
+It’s recommended to set `options.checked` to `'x'` (a lowercase X) as it
+prevents an extra keyboard press and `options.unchecked` to `'␠'` (a space)
+to make all checkboxes align.
 
 ## Fix
 
-[`remark-stringify`](https://github.com/remarkjs/remark/tree/HEAD/packages/remark-stringify)
-formats checked checkboxes using `x` (lowercase X) and unchecked checkboxes
-as `·` (a single space).
+[`remark-stringify`](https://github.com/remarkjs/remark/tree/main/packages/remark-stringify) formats checked checkboxes
+using `'x'` (lowercase X) and unchecked checkboxes using `'␠'` (a space).
 
-See [Using remark to fix your Markdown](https://github.com/remarkjs/remark-lint#using-remark-to-fix-your-markdown)
-on how to automatically fix warnings for this rule.
+## Options
+
+Configuration (TypeScript type).
+
+###### Type
+
+```ts
+type Options = Styles | 'consistent'
+```
+
+## Styles
+
+Styles (TypeScript type).
+
+###### Fields
+
+* `checked` (`'X'`, `'x'`, or `'consistent'`, default: `'consistent'`)
+  — preferred style to use for checked checkboxes
+* `unchecked` (`'␉'` (a tab), `'␠'` (a space), or `'consistent'`, default:
+  `'consistent'`)
+  — preferred style to use for unchecked checkboxes

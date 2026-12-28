@@ -1,4 +1,6 @@
-# remark-lint-no-paragraph-content-indent
+[`remark-lint`](https://github.com/remarkjs/remark-lint) rule to warn when text in paragraphs is indented.
 
+## Recommendation
 
-[`remark-lint`][github-remark-lint] rule to warn when text in paragraphs is indented.
+Indenting further lines in a paragraph has no effect.
+So it’s recommended to turn this rule on.

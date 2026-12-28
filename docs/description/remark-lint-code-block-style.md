@@ -1,18 +1,38 @@
-Warn when code blocks do not adhere to a given style.
+[`remark-lint`](https://github.com/remarkjs/remark-lint) rule to warn when code blocks violate a given style.
 
-Options: `'consistent'`, `'fenced'`, or `'indented'`, default: `'consistent'`.
+## Recommendation
 
-`'consistent'` detects the first used code block style and warns when
-subsequent code blocks uses different styles.
+Indentation in markdown is complex as lists and indented code interfere in
+unexpected ways.
+Fenced code has more features than indented code: it can specify a
+programming language.
+Since CommonMark took the idea of fenced code from GFM,
+fenced code became widely supported.
+Due to this, it’s recommended to configure this rule with `'fenced'`.
 
 ## Fix
 
-[`remark-stringify`](https://github.com/remarkjs/remark/tree/HEAD/packages/remark-stringify)
-formats code blocks using a fence if they have a language flag and
-indentation if not.
-Pass
-[`fences: true`](https://github.com/remarkjs/remark/tree/HEAD/packages/remark-stringify#optionsfences)
-to always use fences for code blocks.
+[`remark-stringify`](https://github.com/remarkjs/remark/tree/main/packages/remark-stringify) always formats code blocks as
+fenced.
+Pass `fences: false` to only use fenced code blocks when they have a
+language and as indented code otherwise.
 
-See [Using remark to fix your Markdown](https://github.com/remarkjs/remark-lint#using-remark-to-fix-your-markdown)
-on how to automatically fix warnings for this rule.
+## Options
+
+Configuration (TypeScript type).
+
+###### Type
+
+```ts
+type Options = Style | 'consistent'
+```
+
+## Style
+
+Style (TypeScript type).
+
+###### Type
+
+```ts
+type Style = 'indented' | 'fenced'
+```

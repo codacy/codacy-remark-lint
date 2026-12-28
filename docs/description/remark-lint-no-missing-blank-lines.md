@@ -1,16 +1,21 @@
-Warn when missing blank lines before block content (and frontmatter
-content).
+[`remark-lint`](https://github.com/remarkjs/remark-lint) rule to warn when blank lines are missing.
 
-This rule can be configured to allow tight list items without blank lines
-between their contents by passing `{exceptTightLists: true}` (default:
-`false`).
+## Recommendation
+
+Blank lines are required in certain sometimes confusing cases.
+So it’s recommended to always use blank lines between blocks.
 
 ## Fix
 
-[`remark-stringify`](https://github.com/remarkjs/remark/tree/HEAD/packages/remark-stringify)
-always uses one blank line between blocks if possible, or two lines when
-needed.
-The style of the list items persists.
+[`remark-stringify`](https://github.com/remarkjs/remark/tree/main/packages/remark-stringify) always uses blank lines
+between blocks.
+It has a `join` function to customize such behavior.
 
-See [Using remark to fix your Markdown](https://github.com/remarkjs/remark-lint#using-remark-to-fix-your-markdown)
-on how to automatically fix warnings for this rule.
+## Options
+
+Configuration (TypeScript type).
+
+###### Fields
+
+* `exceptTightLists` (`boolean`, default: `false`)
+  — allow omitting blank lines in list items

@@ -1,8 +1,34 @@
-Warn when the list item marker style of ordered lists violate a given style.
+[`remark-lint`](https://github.com/remarkjs/remark-lint) rule to warn when ordered list markers are inconsistent.
 
-Options: `'consistent'`, `'.'`, or `')'`, default: `'consistent'`.
+## Recommendation
 
-`'consistent'` detects the first used list style and warns when subsequent
-lists use different styles.
+Parens for list markers were not supported in markdown before CommonMark.
+While they should work in most places now,
+not all markdown parsers follow CommonMark.
+So it’s recommended to prefer dots.
 
-Note: `)` is only supported in CommonMark.
+## Fix
+
+[`remark-stringify`](https://github.com/remarkjs/remark/tree/main/packages/remark-stringify) formats ordered lists with
+dots by default.
+Pass `bulletOrdered: ')'` to always use parens.
+
+## Options
+
+Configuration (TypeScript type).
+
+###### Type
+
+```ts
+type Options = Style | 'consistent'
+```
+
+## Style
+
+Style (TypeScript type).
+
+###### Type
+
+```ts
+type Style = '.' | ')'
+```

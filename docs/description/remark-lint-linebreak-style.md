@@ -1,13 +1,32 @@
-Warn when linebreaks violate a given or detected style.
+[`remark-lint`](https://github.com/remarkjs/remark-lint) rule to warn when line endings violate a given style.
 
-Options: either `'unix'` (for `\n`, denoted as `␊`), `'windows'` (for `\r\n`,
-denoted as `␍␊`), or `'consistent'` (to detect the first used linebreak in
-a file).  Default: `'consistent'`.
+## Recommendation
+
+In Git projects, you can configure to automatically switch between line
+endings based on who checks the repo out.
+In other places, you may want to manually force that one or the other is
+used.
 
 ## Fix
 
-[`remark-stringify`](https://github.com/remarkjs/remark/tree/HEAD/packages/remark-stringify)
-always uses unix linebreaks.
+[`remark-stringify`](https://github.com/remarkjs/remark/tree/main/packages/remark-stringify) always uses Unix line endings.
 
-See [Using remark to fix your Markdown](https://github.com/remarkjs/remark-lint#using-remark-to-fix-your-markdown)
-on how to automatically fix warnings for this rule.
+## Options
+
+Configuration (TypeScript type).
+
+###### Type
+
+```ts
+type Options = Style | 'consistent'
+```
+
+## Style
+
+Style (TypeScript type).
+
+###### Type
+
+```ts
+type Style = 'unix' | 'windows'
+```

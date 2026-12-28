@@ -1,15 +1,39 @@
-Warn when link and definition titles occur with incorrect quotes.
+[`remark-lint`](https://github.com/remarkjs/remark-lint) rule to warn when link title markers violate a given style.
 
-Options: `'consistent'`, `'"'`, `'\''`, or `'()'`, default: `'consistent'`.
+## Recommendation
 
-`'consistent'` detects the first used quote style and warns when subsequent
-titles use different styles.
+Before CommonMark, parens for titles were not supported in markdown.
+They should now work in most places.
+Parens do look a bit weird as they’re inside more parens:
+`[text](url (title))`.
+
+In HTML, attributes are commonly written with double quotes.
+Due to this, titles are almost exclusively wrapped in double quotes in
+markdown, so it’s recommended to configure this rule with `'"'`.
 
 ## Fix
 
-[`remark-stringify`](https://github.com/remarkjs/remark/tree/HEAD/packages/remark-stringify)
-uses `'` (single quote) for titles if they contain a double quote, and `"`
-(double quotes) otherwise.
+[`remark-stringify`](https://github.com/remarkjs/remark/tree/main/packages/remark-stringify) formats titles with double
+quotes by default.
+Pass `quote: "'"` to use single quotes.
+There is no option to use parens.
 
-See [Using remark to fix your Markdown](https://github.com/remarkjs/remark-lint#using-remark-to-fix-your-markdown)
-on how to automatically fix warnings for this rule.
+## Options
+
+Configuration (TypeScript type).
+
+###### Type
+
+```ts
+type Options = Style | 'consistent'
+```
+
+## Style
+
+Style (TypeScript type).
+
+###### Type
+
+```ts
+type Style = '"' | '\'' | '()'
+```

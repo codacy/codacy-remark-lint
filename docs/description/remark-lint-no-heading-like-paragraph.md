@@ -1,4 +1,1 @@
-# remark-lint-no-heading-like-paragraph
-
-
-[`remark-lint`][github-remark-lint] rule to warn when “headings” have too many hashes.
+[`remark-lint`](https://github.com/remarkjs/remark-lint) rule to warn when “headings” have too many hashes.

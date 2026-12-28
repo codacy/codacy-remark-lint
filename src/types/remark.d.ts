@@ -3,6 +3,5 @@ declare module 'remark' {
   export interface Remark {
     (): Processor;
   }
-  const remark: Remark;
-  export default remark;
+  export const remark: Remark;
 }
