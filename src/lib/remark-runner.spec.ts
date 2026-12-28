@@ -1,5 +1,7 @@
 // tslint:disable:no-expression-statement
 import test from 'ava';
+import * as fs from 'fs';
+import * as os from 'os';
 import * as path from 'path';
 import { Configuration, EmptyConfiguration } from './codacy-configuration';
 import run from './remark-runner';
@@ -122,4 +124,42 @@ test('footnotes are not reported as undefined references when the repo rc enable
   });
 
   t.deepEqual(results, []);
+});
+
+test('run analysis of pattern plugins from a folder with no node_modules', async (t) => {
+  const samplePath = path.join(
+    process.cwd(),
+    'test_samples/repositories/empty-urls'
+  );
+  const tmpPath = fs.mkdtempSync(path.join(os.tmpdir(), 'codacy-remark-lint-'));
+  fs.copyFileSync(
+    path.join(samplePath, 'remark-lint-no-empty-url.md'),
+    path.join(tmpPath, 'remark-lint-no-empty-url.md')
+  );
+  fs.writeFileSync(
+    path.join(tmpPath, 'codacyrc.json'),
+    JSON.stringify({
+      files: ['remark-lint-no-empty-url.md'],
+      tools: [
+        {
+          name: 'remark-lint',
+          patterns: [{ patternId: 'remark-lint-no-empty-url' }]
+        }
+      ]
+    })
+  );
+
+  const results = await run({
+    codacyConfigPath: path.join(tmpPath, 'codacyrc.json'),
+    sourcePath: tmpPath
+  });
+  fs.rmSync(tmpPath, { recursive: true, force: true });
+
+  t.is(results.length, 2);
+  t.true(
+    results.every(
+      (result) =>
+        'patternId' in result && result.patternId === 'remark-lint-no-empty-url'
+    )
+  );
 });

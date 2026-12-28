@@ -33,6 +33,26 @@ export function isCodacyIssue(
   return (result as CodacyIssue).patternId !== undefined;
 }
 
+// Plugins are loaded from the wrapper's own dependencies. unified-engine would
+// otherwise resolve names from the analysed folder, which has no node_modules.
+function loadPlugin(name: string): unknown {
+  // tslint:disable-next-line:no-require-imports no-var-requires no-unsafe-any
+  const mod: { readonly default?: unknown } = require(name);
+  return mod.default ?? mod;
+}
+
+function resolvePlugins(plugins: ReadonlyArray<unknown>): PluggableList {
+  return plugins.map((entry) => {
+    if (typeof entry === 'string') {
+      return loadPlugin(entry);
+    }
+    if (Array.isArray(entry) && typeof entry[0] === 'string') {
+      return [loadPlugin(entry[0]), ...entry.slice(1)];
+    }
+    return entry;
+  }) as unknown as PluggableList;
+}
+
 export default function run(
   options: {
     readonly sourcePath?: string;
@@ -50,13 +70,12 @@ export default function run(
     ? getCodacyConfiguration(codacyConfigPath)
     : EmptyConfiguration;
 
-  // unified-engine resolves string names at runtime; the typings only model function plugins
-  const defaultPlugins = [
+  const defaultPlugins = resolvePlugins([
     'remark-preset-lint-recommended',
     'remark-gfm',
     ['remark-lint-list-item-indent', false],
     ['remark-lint-ordered-list-marker-value', 'ordered']
-  ] as unknown as PluggableList;
+  ]);
 
   const remarkLocalDefaults = {
     packageField: 'remarkConfig',
@@ -66,7 +85,14 @@ export default function run(
   };
 
   const configurationSource = config
-    ? { defaultConfig: config }
+    ? {
+        defaultConfig: {
+          ...config,
+          plugins: resolvePlugins(
+            (config as { readonly plugins: ReadonlyArray<unknown> }).plugins
+          )
+        }
+      }
     : {
         ...remarkLocalDefaults,
         defaultConfig: {
