@@ -1,11 +1,8 @@
 // ESM-only packages expose their exports under `default`; CommonJS ones do not
-const req = (name) => {
-  const mod = require(name);
-  return mod.default ?? mod;
-};
+const unwrap = (mod) => mod.default ?? mod;
 
-const fs = req("fs");
-const path = req("path");
+const fs = unwrap(require("fs"));
+const path = unwrap(require("path"));
 
 exports.settings = {
   commonmark: true,
@@ -24,30 +21,30 @@ const personalDictionary = fs.existsSync(personalDictionaryPath)
   : {};
 
 const remarkPresetLintMarkdownStyleGuide = {
-  plugins: req("remark-preset-lint-markdown-style-guide").plugins.filter(
+  plugins: unwrap(require("remark-preset-lint-markdown-style-guide")).plugins.filter(
     function(elem) {
-      return elem != req("remark-lint-no-duplicate-headings");
+      return elem != unwrap(require("remark-lint-no-duplicate-headings"));
     }
   )
 };
 
 exports.plugins = [
-  req("remark-preset-lint-consistent"),
-  req("remark-preset-lint-recommended"),
+  unwrap(require("remark-preset-lint-consistent")),
+  unwrap(require("remark-preset-lint-recommended")),
   remarkPresetLintMarkdownStyleGuide,
-  req("remark-gfm"),
-  req("remark-lint-heading-whitespace"),
-  [req("remark-lint-maximum-line-length"), 120],
-  [req("remark-lint-maximum-heading-length"), 120],
-  [req("remark-lint-list-item-indent"), "tab"],
-  [req("remark-lint-list-item-spacing"), false],
-  [req("remark-lint-strong-marker"), "*"],
-  [req("remark-lint-emphasis-marker"), "_"],
-  [req("remark-lint-unordered-list-marker-style"), "-"],
-  [req("remark-lint-ordered-list-marker-style"), "."],
-  [req("remark-lint-ordered-list-marker-value"), "ordered"],
+  unwrap(require("remark-gfm")),
+  unwrap(require("remark-lint-heading-whitespace")),
+  [unwrap(require("remark-lint-maximum-line-length")), 120],
+  [unwrap(require("remark-lint-maximum-heading-length")), 120],
+  [unwrap(require("remark-lint-list-item-indent")), "tab"],
+  [unwrap(require("remark-lint-list-item-spacing")), false],
+  [unwrap(require("remark-lint-strong-marker")), "*"],
+  [unwrap(require("remark-lint-emphasis-marker")), "_"],
+  [unwrap(require("remark-lint-unordered-list-marker-style")), "-"],
+  [unwrap(require("remark-lint-ordered-list-marker-style")), "."],
+  [unwrap(require("remark-lint-ordered-list-marker-value")), "ordered"],
   [
-    req("remark-lint-write-good"),
+    unwrap(require("remark-lint-write-good")),
     [
       "warn",
       {
@@ -63,50 +60,50 @@ exports.plugins = [
       }
     ]
   ],
-  req("remark-validate-links"),
-  req("remark-frontmatter"),
+  unwrap(require("remark-validate-links")),
+  unwrap(require("remark-frontmatter")),
   [
-    req("remark-retext"),
-    req("unified").unified().use({
+    unwrap(require("remark-retext")),
+    unwrap(require("unified")).unified().use({
       plugins: [
-        req("retext-english"),
-        req("retext-syntax-urls"),
+        unwrap(require("retext-english")),
+        unwrap(require("retext-syntax-urls")),
         [
-          req("retext-spell"),
+          unwrap(require("retext-spell")),
           {
             ignoreLiteral: true,
-            dictionary: req("dictionary-en"),
+            dictionary: unwrap(require("dictionary-en")),
             ...personalDictionary
           }
         ],
         [
-          req("retext-sentence-spacing"),
+          unwrap(require("retext-sentence-spacing")),
           {
             preferred: 1
           }
         ],
-        req("retext-repeated-words"),
-        req("retext-indefinite-article"),
-        req("retext-redundant-acronyms"),
+        unwrap(require("retext-repeated-words")),
+        unwrap(require("retext-indefinite-article")),
+        unwrap(require("retext-redundant-acronyms")),
         [
-          req("retext-contractions"),
+          unwrap(require("retext-contractions")),
           {
             straight: true,
             allowLiteral: true
           }
         ],
-        req("retext-diacritics"),
+        unwrap(require("retext-diacritics")),
         [
-          req("retext-quotes"),
+          unwrap(require("retext-quotes")),
           {
             preferred: "straight"
           }
         ],
-        req("retext-equality"),
-        req("retext-passive"),
-        req("retext-profanities"),
+        unwrap(require("retext-equality")),
+        unwrap(require("retext-passive")),
+        unwrap(require("retext-profanities")),
         [
-          req("retext-readability"),
+          unwrap(require("retext-readability")),
           {
             age: 20
           }

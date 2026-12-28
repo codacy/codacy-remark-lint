@@ -5,6 +5,7 @@ import type { PluggableList, Preset } from 'unified';
 import { engine as unifiedEngine } from 'unified-engine';
 import { VFile } from 'vfile';
 import { VFileMessage } from 'vfile-message';
+import { shippedPlugins } from './shipped-plugins';
 import configFromCodacy, {
   Configuration,
   EmptyConfiguration
@@ -33,29 +34,19 @@ export function isCodacyIssue(
   return (result as CodacyIssue).patternId !== undefined;
 }
 
-// Plugins are loaded from the wrapper's own dependencies. unified-engine would
-// otherwise resolve names from the folder being analysed, which has no
+// Plugins come only from the fixed list in shipped-plugins.ts. unified-engine
+// would otherwise resolve names from the folder being analysed, which has no
 // node_modules in Codacy's container. Names follow the engine's prefixes:
 // 'lint' means remark-lint, 'preset-x' means remark-preset-x.
 function loadPlugin(name: string): unknown {
   for (const candidate of [name, `remark-${name}`, `remark-preset-${name}`]) {
-    try {
-      // tslint:disable-next-line:no-require-imports no-var-requires no-unsafe-any
-      const mod: { readonly default?: unknown } = require(candidate);
+    const load = shippedPlugins.get(candidate);
+    if (load) {
+      const mod = load() as { readonly default?: unknown };
       return mod.default ?? mod;
-    } catch (error) {
-      if (!isModuleNotFound(error)) {
-        throw error;
-      }
     }
   }
   return undefined;
-}
-
-function isModuleNotFound(error: unknown): boolean {
-  return (
-    (error as { readonly code?: unknown } | null)?.code === 'MODULE_NOT_FOUND'
-  );
 }
 
 // A name that cannot be loaded is kept as it was, so the engine reports it.
