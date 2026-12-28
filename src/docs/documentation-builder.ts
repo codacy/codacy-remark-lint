@@ -17,7 +17,9 @@ const ignoredRules: ReadonlyArray<string> = [
   'remark-lint-no-long-code',
   'remark-lint-no-repeat-punctuation',
   'remark-lint-no-url-trailing-slash',
-  'remark-lint-books-links'
+  'remark-lint-books-links',
+  // Needs network access to fetch each URL, which analyses do not have.
+  'remark-lint-no-dead-urls'
 ];
 
 export function getAllRules(): ReadonlyArray<Rule> {

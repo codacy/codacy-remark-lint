@@ -378,12 +378,6 @@
     "title": "remark-lint rule to warn for too many consecutive blank lines"
   },
   {
-    "description": "remark-lint rule to warn when URLs are dead",
-    "patternId": "remark-lint-no-dead-urls",
-    "timeToFix": 5,
-    "title": "remark-lint rule to warn when URLs are dead"
-  },
-  {
     "description": "remark-lint rule to warn on definitions that define the same urls",
     "patternId": "remark-lint-no-duplicate-defined-urls",
     "timeToFix": 5,

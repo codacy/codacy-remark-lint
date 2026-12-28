@@ -383,12 +383,6 @@
       "category": "CodeStyle",
       "enabled": false,
       "level": "Info",
-      "patternId": "remark-lint-no-dead-urls"
-    },
-    {
-      "category": "CodeStyle",
-      "enabled": false,
-      "level": "Info",
       "patternId": "remark-lint-no-duplicate-defined-urls"
     },
     {
